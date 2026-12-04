@@ -737,8 +737,8 @@ label inside it). Page `&04-&07` holds one of two images, and the `images` regio
 that is the same, since a region for the keyboard image would match the joystick image too and neither would be
 shown; the `joystick` set is only its handler (`&0780-&07FF`). The images' menu text, Coder, which runs in screen RAM,
 and the other programs on the disc have no names yet. `leaveOut` drops `mos_row_offsets_lo`, a table in MOS 1.20's
-ROM that other OS versions don't have. The licence is the author's own statements (on StarDot, and in a message to the maintainer asking only for credit),
-quoted in the `notice`, since the repository has no LICENSE file.
+ROM that other OS versions don't have. The licence is the author's own statements (on StarDot, and in a message to the maintainer that
+asks only for credit), quoted in the `notice`, since the repository has no LICENSE file.
 
 The config boots Stairway to Hell's `BugByte/Dunjunz.zip`, whose Model B side has the same files, loads and lengths as
 the repository's. jsbeeb reads a centred joystick, so the in-memory check has the game load its joystick image: it goes
