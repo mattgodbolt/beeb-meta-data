@@ -564,17 +564,41 @@ describe("importBeebasm on a block a loader copies to where it runs", () => {
     });
 
     it("lets a move's copy loop keep the indexed stores that fill the block from vetoing its anchors", () => {
-        expect(imported().errors.length).toBeGreaterThan(0);
+        const without = imported().errors;
+        expect(without.length).toBeGreaterThan(0);
+        expect(without.join("\n")).toMatch(/core/);
         expect(imported({ moves: ["copy"] }).errors).toEqual([]);
     });
 
-    it("refuses a move that names no label or matches no loop, and a block whose statements differ", () => {
+    it("refuses a move that names no label or matches no loop", () => {
         expect(() => imported({ moves: ["nowhere"] })).toThrow(/a move names no label: nowhere/);
         expect(() => imported({ moves: ["core"] })).toThrow(/matches no copy loop/);
-        const wrong = config([loaderRegion, { ...relocatedRegion, from: "&1a01", to: "&1a0f" }]);
-        expect(() => importBeebasm(wrong, blockBuild(), { system })).toThrow(/isn't inside|differ from/);
-        const missing = config([loaderRegion, { ...relocatedRegion, block: "nothing" }]);
-        expect(() => importBeebasm(missing, blockBuild(), { system })).toThrow(/no label nothing/);
+    });
+
+    describe("refuses a relocated region that", () => {
+        const refused = (changes) => {
+            const demo = config([loaderRegion, { ...relocatedRegion, ...changes }]);
+            return () => importBeebasm(demo, blockBuild(), { system });
+        };
+
+        it("is missing any of file, from, to, runsAt or block", () => {
+            for (const key of ["from", "to"]) expect(refused({ [key]: undefined })).toThrow(`needs ${key}`);
+            expect(refused({ block: undefined })).toThrow(/no label undefined/);
+        });
+
+        it("reaches outside the saved file, or runs past &FFFF", () => {
+            expect(refused({ from: "&18ff" })).toThrow(/isn't inside/);
+            expect(refused({ runsAt: "&fff8" })).toThrow(/too high to hold/);
+        });
+
+        it("has statements that differ from the file's bytes", () => {
+            expect(refused({ from: "&1a01", to: "&1a0e" })).toThrow(/statements differ from MAIN/);
+        });
+
+        it("names a label that isn't there, or has no statements at its run address", () => {
+            expect(refused({ block: "nothing" })).toThrow(/no label nothing/);
+            expect(refused({ runsAt: "&0900" })).toThrow(/no statements at &0900 around core_loop/);
+        });
     });
 });
 
@@ -598,6 +622,11 @@ describe("blockStatements", () => {
     it("takes the rising run of statements around a label, from the first one at its start", () => {
         expect(addresses(4)).toEqual([0x0800, 0x0803, 0x0806]);
         expect(addresses(10)).toEqual([0x0800, 0x0804, 0x0807]);
+    });
+
+    it("takes nothing from a range the label's neighbours aren't in", () => {
+        expect(blockStatements(statements, 4, 0x0900, 0x0a00)).toEqual([]);
+        expect(blockStatements(statements, 4, 0x0100, 0x0200)).toEqual([]);
     });
 
     it("doesn't take the previous block's end for a label that starts its block", () => {

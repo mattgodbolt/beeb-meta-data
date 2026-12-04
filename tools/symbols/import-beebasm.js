@@ -204,12 +204,14 @@ export function blockStatements(statements, order, start, end) {
     while (
         first > 0 &&
         statements[first - 1].address >= start &&
+        statements[first - 1].address < end &&
         (first === statements.length || statements[first - 1].address < statements[first].address)
     )
         first--;
     let last = after;
     while (
         last < statements.length &&
+        statements[last].address >= start &&
         statements[last].address < end &&
         (last === first || statements[last].address > statements[last - 1].address)
     )
@@ -319,15 +321,21 @@ class Importer {
             if (regionSpec[key] === undefined) throw new Error(`${regionSpec.name}: a relocated region needs ${key}`);
             return evaluate(regionSpec[key], find);
         });
-        const key = `${source.name}:${from}-${to}@${runsAt}:${regionSpec.block}`;
+        const key = `${source.name}:${from}-${to}@${runsAt}`;
         if (this.blocks.has(key)) return this.blocks.get(key);
         if (from < source.start || to > source.end || from >= to)
             throw new Error(`${regionSpec.name}: ${hex(from)}-${hex(to)} isn't inside ${source.name}`);
+        if (runsAt + (to - from) > AddressLimit)
+            throw new Error(`${regionSpec.name}: ${hex(runsAt)} is too high to hold ${hex(to - from)} bytes`);
         const first = this.build.labels.find((l) => !l.internal && l.name === regionSpec.block);
         if (!first) throw new Error(`${regionSpec.name}: no label ${regionSpec.block} to start its block at`);
         const end = runsAt + (to - from);
         const data = source.data.subarray(from - source.start, to - source.start);
         const statements = blockStatements(this.build.statements, first.order, runsAt, end);
+        if (statements.length === 0)
+            throw new Error(
+                `${regionSpec.name}: the listing has no statements at ${hex(runsAt)} around ${regionSpec.block}`,
+            );
         if (!statements.every((statement) => agrees(statement, data, runsAt)))
             throw new Error(`${regionSpec.name}: ${regionSpec.block}'s statements differ from ${source.name}`);
         const before = this.build.statements.indexOf(statements[0]) - 1;
@@ -337,7 +345,7 @@ class Importer {
             (l) => l.order >= firstOrder && l.order <= lastOrder && l.address >= runsAt && l.address < end,
         );
         const file = savedFile(
-            `${source.name}:${hex(from)}@${hex(runsAt)}`,
+            `${source.name}:${hex(from)}-${hex(to)}@${hex(runsAt)}`,
             data,
             runsAt,
             statements,
