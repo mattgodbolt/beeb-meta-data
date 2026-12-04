@@ -340,7 +340,7 @@ class Importer {
             throw new Error(`${regionSpec.name}: ${regionSpec.block}'s statements differ from ${source.name}`);
         const before = this.build.statements.indexOf(statements[0]) - 1;
         const firstOrder = before >= 0 ? this.build.statements[before].order + 1 : 0;
-        const lastOrder = Math.max(first.order, statements.at(-1)?.order ?? first.order);
+        const lastOrder = Math.max(first.order, statements.at(-1).order);
         const labels = this.build.labels.filter(
             (l) => l.order >= firstOrder && l.order <= lastOrder && l.address >= runsAt && l.address < end,
         );

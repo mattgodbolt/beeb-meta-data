@@ -13,9 +13,9 @@
  * alongside (otherTitlesSets). They boot `source.disc`, the original disc in the source repository, with the title
  * built as its importer builds it, for the scenarios that read its files; or `disc`, a disc image in a zip the config
  * names by its URL, its path in the zip and its key (an assembled title with no `source.disc` boots that too); or
- * `tape`, a tape image named the same way, by its tape key; or no disc, for a ROM's config. A ROM jsbeeb doesn't have, which the config's `rom` gives by URL and key, or as the
- * `file` an assembled title's build saves, is put in sideways RAM; for an acornaeology config, the ROM of the version
- * a scenario's machine names in `sideways`. An assembled title's scenario can boot another `disc` or `rom` of its
+ * `tape`, a tape image named the same way, by its tape key; or no disc, for a ROM's config. A ROM jsbeeb doesn't
+ * have, which the config's `rom` gives by URL and key, or as the `file` an assembled title's build saves, is put in
+ * sideways RAM; for an acornaeology config, the ROM of the version a scenario's machine names in `sideways`. An assembled title's scenario can boot another `disc` or `rom` of its
  * checkout instead (scenarioMedia). With no SCENARIO, it runs them all, each on a fresh machine. Exits 1 if any
  * moment fails.
  */
