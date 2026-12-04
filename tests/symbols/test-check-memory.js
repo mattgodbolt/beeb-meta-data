@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createZipBlob } from "jsbeeb/src/archive.js";
 import { RomsDir } from "../../tools/jsbeeb.js";
@@ -23,6 +23,7 @@ import {
     sidewaysRom,
     startMachine,
     typeUntil,
+    withFetchedDisc,
 } from "../../tools/symbols/check-memory.js";
 import { parseSet } from "jsbeeb/src/symbol-sets.js";
 import { basicTape, TapeLoadCycles } from "../registry/tape-images.js";
@@ -102,6 +103,42 @@ describe("fetchDisc", () => {
         serving([{ name: image, data: disc }]);
         await expect(fetchDisc({ url, image, key: "0".repeat(32) })).rejects.toThrow(`is image ${discKey}`);
         await expect(fetchDisc({ url, image: "Other.ssd", key: discKey })).rejects.toThrow("holds no Other.ssd");
+    });
+});
+
+describe("withFetchedDisc", () => {
+    const url = "https://example.com/demo.zip";
+    const image = "Games/Demo.ssd";
+    const disc = new Uint8Array(0x400).map((_, i) => i * 7);
+    const { discKey } = fingerprint(image, disc);
+    const named = { url, image, key: discKey };
+
+    beforeEach(() => {
+        vi.spyOn(globalThis, "fetch").mockImplementation(
+            async () => new Response(createZipBlob([{ name: image, data: disc }])),
+        );
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    it("gives the fetched disc as a file named for the image, and removes it after", async () => {
+        let seen;
+        await withFetchedDisc(named, (file) => {
+            seen = file;
+            expect(path.basename(file)).toBe("Demo.ssd");
+            expect(new Uint8Array(readFileSync(file))).toEqual(disc);
+        });
+        expect(existsSync(seen)).toBe(false);
+    });
+
+    it("removes it after a failure too, and passes the failure on", async () => {
+        let seen;
+        await expect(
+            withFetchedDisc(named, (file) => {
+                seen = file;
+                throw new Error("scenario failed");
+            }),
+        ).rejects.toThrow("scenario failed");
+        expect(existsSync(seen)).toBe(false);
     });
 });
 
