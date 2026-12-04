@@ -1,7 +1,6 @@
 /**
  * Dunjunz's moments for tools/symbols/check-memory.js on the Model B disc: the title screen, the game
  * loading over it and its core copied down, the hero menu, and random play of the first level.
- * jsbeeb reads a centred joystick, so the game loads its joystick image of page &04-&07.
  */
 
 import { BBC } from "jsbeeb/src/keymap.js";

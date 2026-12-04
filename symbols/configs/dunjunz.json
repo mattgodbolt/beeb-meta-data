@@ -16,6 +16,7 @@
     "image": "BugByte/Dunjunz.dsd",
     "key": "e7c92c2312f39b2e60e736494798c26a"
   },
+  "leaveOut": ["^mos_row_offsets_lo$"],
   "bytesPerAnchor": 512,
   "spreadAnchors": 12,
   "check": "dunjunz-check.js",
