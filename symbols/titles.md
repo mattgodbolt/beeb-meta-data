@@ -150,6 +150,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 
 ## Operating systems
 
+- **BBC Master MOS**, names from [tom-seddon/acorn\_mos\_disassembly](https://github.com/tom-seddon/acorn_mos_disassembly/blob/f740ee934841406803a8ab53330cec96ed4fb198/mos320.s65) (CC-BY-NC-4.0)
 - **BBC Micro B+ MOS 2.00**, names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos200.html) (CC-BY-NC-4.0)
 - **BBC Micro MOS** (CC-BY-NC-4.0)
   - BBC Micro MOS 1.20, names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos/index.html)

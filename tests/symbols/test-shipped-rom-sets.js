@@ -139,13 +139,13 @@ describe("the shipped ROM sets", () => {
         expect(nameOf(0x2000, 0xff)).toBe("escapeFlag");
     });
 
-    it("leaves a Master's addresses plain", async () => {
+    it("names a Master's MOS, and nothing else's", async () => {
         const cpu = fake6502(findModel("Master"));
         await cpu.initialise();
         const names = await namesFor((address) => cpu.peekmem(address));
-        expect(names.sets).toEqual([]);
-        expect(names.operand(0x2000, 0xffee)).toBeUndefined();
-        expect(loadReal.mock.calls.map(([url]) => url)).toEqual([`${RealSymbols}index.json`]);
+        expect(names.sets.map(({ title }) => title)).toEqual(["BBC Master MOS 3.20"]);
+        expect(names.operand(0x2000, 0xffee)?.name).toBe("OSWRCH");
+        expect(names.address(0xc027)?.name).toBe("outputToVDU");
     });
 
     it("leaves an Atom's addresses plain", async () => {
