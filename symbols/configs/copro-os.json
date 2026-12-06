@@ -3,7 +3,7 @@
   "name": "6502 second processor OS",
   "importer": "tass",
   "licence": "CC-BY-NC-4.0",
-  "notice": "The names are Tom Seddon's, from his disassembly of the 6502 second processor's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" About 40 of the names are also in Toby Nelson's (TobyLobster) MOS reassemblies, most of them the OS's vector and entry point names, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Acorn's published source for this ROM, at https://github.com/stardot/Acorn6502TubeROM, has no licence, and a few of the OS entry point names here are also used there.",
+  "notice": "The names are Tom Seddon's, from his disassembly of the 6502 second processor's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" About 40 of the names are also in Toby Nelson's (TobyLobster) MOS reassemblies, most of them the OS's vector and entry point names, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Acorn's published source for this ROM, at https://github.com/stardot/Acorn6502TubeROM, has no licence, and some of the OS entry point names here are also used there.",
   "home": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly",
   "source": {
     "repository": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly",
@@ -52,10 +52,6 @@
     {
       "start": "0x00ee",
       "end": "0x0100"
-    },
-    {
-      "start": "0x0200",
-      "end": "0x0222"
     }
   ],
   "check": "copro-os-check.js"
