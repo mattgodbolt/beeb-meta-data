@@ -1,0 +1,45 @@
+{
+  "id": "bbc-master-mos",
+  "name": "BBC Master MOS",
+  "importer": "tass",
+  "licence": "CC-BY-NC-4.0",
+  "notice": "The names are Tom Seddon's, from his disassembly of the Master's MOS, with about 360 of Toby Nelson's (TobyLobster) from his MOS reassemblies and 43 of Robert Smallshire's from the Compact's joystick code. The repository states no licence for Tom's. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" Robert said of his annotated disassemblies, \"you can do what you like with the annotated disassembly, but some credit where due is always welcome\". Toby gave his licence, CC BY-NC, at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593, which is at https://creativecommons.org/licenses/by-nc/4.0/, so the names together are offered under it.",
+  "home": "https://github.com/tom-seddon/acorn_mos_disassembly",
+  "source": {
+    "repository": "https://github.com/tom-seddon/acorn_mos_disassembly",
+    "commit": "f740ee934841406803a8ab53330cec96ed4fb198"
+  },
+  "system": true,
+  "tassOptions": ["--m65c02", "--nostart", "--case-sensitive", "-Wall"],
+  "globals": [
+    { "start": "0x00ec", "end": "0x00f8" },
+    { "start": "0x00fc", "end": "0x0100" },
+    { "start": "0x0200", "end": "0x0300" },
+    { "start": "0x0d00", "end": "0x0e00" },
+    { "start": "0xfc00", "end": "0xff00" }
+  ],
+  "workspace": [
+    { "start": "0x00d0", "end": "0x00ec" },
+    { "start": "0x00f8", "end": "0x00fc" },
+    { "start": "0x0300", "end": "0x0400" }
+  ],
+  "leaveOut": ["^L[0-9A-F]{4}$", "rts_?[0-9A-Fa-f]{4}$"],
+  "bytesPerAnchor": 4096,
+  "spreadAnchors": 4,
+  "check": "bbc-master-mos-check.js",
+  "sets": [
+    {
+      "id": "3.20",
+      "title": "BBC Master MOS 3.20",
+      "assemble": "mos320.s65",
+      "section": "mos",
+      "base": "&C000",
+      "rom": "master/mos3.20",
+      "home": "https://github.com/tom-seddon/acorn_mos_disassembly/blob/f740ee934841406803a8ab53330cec96ed4fb198/mos320.s65",
+      "regions": [
+        { "name": "main", "from": "&C000", "to": "&FC00" },
+        { "name": "top-page", "from": "&FF00", "to": "&10000" }
+      ]
+    }
+  ]
+}

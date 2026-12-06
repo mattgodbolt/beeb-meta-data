@@ -470,6 +470,32 @@
       }
     },
     {
+      "url": "sets/bbc-master-mos-3.20.json",
+      "licence": "CC-BY-NC-4.0",
+      "regions": {
+        "main": {
+          "start": "0xc000",
+          "end": "0xfc00",
+          "minAnchors": 4,
+          "anchors": [
+            { "at": "0xc018", "bytes": "a6f484f48c30fe" },
+            { "at": "0xcf01", "bytes": "c007901fd003" },
+            { "at": "0xde2e", "bytes": "a007b9280351de" },
+            { "at": "0xed01", "bytes": "8af010497faa" }
+          ]
+        },
+        "top-page": {
+          "start": "0xff00",
+          "end": "0x10000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0xff8d", "bytes": "0848dababd0201" },
+            { "at": "0xffaf", "bytes": "8a8022004c02" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/beeb-step-demo.json",
       "licence": "MIT",
       "regions": {
