@@ -6,7 +6,7 @@
  *
  * Usage: node tools/symbols/reimport-all.js [--check] [CONFIG...]
  *
- * The importers find their tools as they always do (BARON, BEEBASM, ACME, PYTHON), and fetch their sources.
+ * The importers find their tools as they always do (BARON, BEEBASM, ACME, TASS, PYTHON), and fetch their sources.
  * System sets' configs run first, since the others leave the system sets' addresses to them. With `--check`,
  * it compares the set files with what they were when it started, and exits 1 if any changed; it exits 1 too if
  * an importer fails or a config's importer isn't known.
@@ -26,6 +26,7 @@ const ToolsDir = fileURLToPath(new URL(".", import.meta.url));
 const ByImporter = {
     acornaeology: "import-acornaeology.js",
     acme: "import-acme.js",
+    tass: "import-tass.js",
     level7: "import-level7.js",
 };
 

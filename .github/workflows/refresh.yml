@@ -50,7 +50,7 @@ jobs:
       - name: Get the importers' tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq acme ninja-build
+          sudo apt-get install -yq acme 64tass ninja-build
           git clone --quiet https://github.com/stardot/beebasm "$RUNNER_TEMP/beebasm"
           git -C "$RUNNER_TEMP/beebasm" checkout --quiet ca2cc5f
           make -C "$RUNNER_TEMP/beebasm/src" code

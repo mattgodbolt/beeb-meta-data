@@ -176,6 +176,16 @@ describe("importAcmeSet", () => {
         });
     });
 
+    it("links a name to the file that defines it, where the build says which, as a source that includes others does", () => {
+        const build = demoBuild();
+        build.definitions = build.definitions.map((definition) =>
+            definition.name === ".work" ? { ...definition, file: "src/workspace.s65" } : definition,
+        );
+        const { json } = importDemo({}, build);
+        expect(json.places.work).toBe("src/workspace.s65#L2");
+        expect(json.places.start).toBe(`${Source}#L9`);
+    });
+
     it("links to the set's pages instead, where it has them, and refuses a name they don't define", () => {
         const url = "https://example.com/demo/";
         const pages = new Map([
