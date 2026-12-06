@@ -781,20 +781,22 @@ maintainer that asks only for credit), quoted in the `notice`, since the reposit
 The config boots Stairway to Hell's `BugByte/Dunjunz.zip`, whose Model B side has the same files, loads and lengths as
 the repository's. jsbeeb reads a centred joystick, so the in-memory check has the game load its joystick image: it goes
 from the title screen through the load to the hero menu and on into random play of four heroes. The corpus check finds
-this code in the Master disc, the sideways RAM hack and the Master disc's Model B side, byte for byte for `upper` and
-`heroes`, which are the same game; `core` was 87% identical to the Master's `Dunj4` until `bytesPerAnchor` asked for
+this code in the Master disc, the sideways RAM hack and the Master disc's Model B side, at the anchors for `upper` and
+`heroes`, which are the same game bar a few bytes in the Master's; `core` was 87% identical to the Master's `Dunj4` until `bytesPerAnchor` asked for
 more anchors, which put some in the part that differs.
 
 `dunjunz-master.json` and `dunjunz-tape.json` name the code of two other releases that differs from the Model B
 disc's, as sets of their own. The Master side's game is nine files that each run where they load. Its `core-b`
 (`Dunj4`, `&0E00-&1FFF`) and its four files in HAZEL (`&C500-&D8FF`: the joystick handler, `Table`, the music and the
 sprite plotter's copy) are the set. `Dunj3`'s plotter is left out, since the game overwrites it with a jump to the HAZEL
-copy before the first level, and `Coder`'s hero menu has no names yet. `Dunj5` and `Dunj2` are the Model B game's
-`upper` and `heroes`, so the Master's check lists those sets too. It boots and anchors on the repository's own
+copy before the first level, and `Coder`'s hero menu has no names yet. `Dunj5` is the Model B game's `upper`, and `Dunj2` its
+`heroes` apart from 22 bytes (the bell removed from `fire_missile` at `&6F45`, a few bytes at `&7D71`, and
+`wrch_handler` at `&7F8F`, which is a bare jump to the MOS here), so the Master's check lists those two sets too and
+their names are wrong at those bytes. `Coder`, the loaders, `Editor` and `Default` have no names. It boots and anchors on the repository's own
 `Dunjunz_D1S1` image of the Master side, since Stairway to Hell's disc is only the Model B side. The cassette's
 `Dunjunz4` is the disc's `core` with other level loading code, and its `DUNK` the images; its `Dunjunz3` and `Dunjunz5`
 are the Model B game's `heroes` and `upper` byte for byte. The check boots Stairway to Hell's tape to the hero menu,
-which takes over twelve minutes of emulated time and a couple of minutes to run. Ole's crack of the cassette and the
+which takes over twelve minutes of emulated time and a few minutes to run. Ole's crack of the cassette and the
 sideways RAM hack have no sets yet.
 
 ## level7's disassemblies
