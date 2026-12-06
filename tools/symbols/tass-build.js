@@ -3,6 +3,7 @@
  * checkout, with `-L` for the listing, which gives each line's address and bytes and where it came from,
  * and `-o` with the set's output section for the ROM's bytes. The listing also gives every name a source
  * defines, by the file and line, with its value on the same line, so there is no separate symbol list to read.
+ * The text of a line is the source's own, from the checkout, not the listing's copy of it.
  */
 
 import { spawnSync } from "node:child_process";
@@ -25,72 +26,81 @@ const ListingAddress = /^([.>=])(.*)$/;
 const Definition = /^([A-Za-z_]\w*)(?=[\s:=;]|$)/;
 const Assignment = /^\s*=/;
 const Constant = /^(?:\$([0-9a-f]+)|(\d+))$/i;
-const ByteList = /^[0-9a-f]{2}(?: [0-9a-f]{2})*$/;
+const ByteRun = /^[0-9a-f]{2}(?: [0-9a-f]{2})*(?= |$)/;
 
 const isMnemonic = (word) => Mnemonics.has(word.toUpperCase());
 
+const TabWidth = 8;
+
+/** A line with its tabs expanded to tab stops, which is how the listing lays its columns out. */
+function expandTabs(line) {
+    let out = "";
+    for (const char of line) out += char === "\t" ? " ".repeat(TabWidth - (out.length % TabWidth)) : char;
+    return out;
+}
+
 /**
  * What a 64tass listing (`-L`, with `--line-numbers --verbose-list`) says: the statements that have bytes, with
- * their file and line and the source text; and the names the sources define at the start of a line, each
- * with its value, as a label (the address on its line) or with `=` (a number). Data that the listing wraps onto
- * following lines (`>addr bytes`) is part of the statement before it.
+ * their file and line; and the names the sources define at the start of a line, each with its value, as a label
+ * (the address on its line) or with `=` (a number). Data that the listing wraps onto following lines
+ * (`>addr bytes`) is part of the statement before it.
+ *
+ * Only the columns before the source are read from the listing (line, offset and hex start at the columns of its
+ * header, whatever the widths after them), since the listing's own copy of a source line can't be told from its
+ * padding where the source has tabs. Each line's text is the source's, which `sourceText` gives by file and line.
+ * @param {string} listing
+ * @param {(file: string, line: number) => string} sourceText
  * @returns {{statements: {address: number, data: number[], text: string, file: string, line: number, code: boolean}[],
  *     definitions: {name: string, value: number, label: boolean, file: string, line: number}[]}}
  */
-export function parseListing(listing) {
+export function parseListing(listing, sourceText) {
+    const lines = listing.split(/\r\n|\r|\n/);
+    const header = lines.find((line) => line.startsWith(";Line"));
+    if (header === undefined) throw new Error("The listing has no column header");
+    const expandedHeader = expandTabs(header);
+    const offsetAt = expandedHeader.indexOf(";Offset");
+    const hexAt = expandedHeader.indexOf(";Hex");
+    if (offsetAt < 0 || hexAt < 0) throw new Error("The listing's header is odd");
     const statements = [];
     const definitions = [];
-    const defined = new Set();
     let file = null;
-    for (const raw of listing.split(/\r\n|\r|\n/)) {
+    for (const raw of lines) {
         const marker = FileMarker.exec(raw);
         if (marker) {
             file = marker[1];
             continue;
         }
-        const fields = raw.split("\t");
-        const address = ListingAddress.exec(fields[1] ?? "");
+        const line = expandTabs(raw);
+        const address = ListingAddress.exec(line.slice(offsetAt, hexAt).trim());
         if (!address) continue;
         const [, kind, rest] = address;
-        const text = fields.at(-1);
-        // The hex column's width follows the widest line, so the bytes are the first field after the address,
-        // and never the last, which is the source.
-        const bytes = fields.slice(2, -1).find((field) => field !== "") ?? "";
-        const isBytes = ByteList.test(bytes);
-        if (fields[0] === "") {
+        const number = line.slice(0, offsetAt).trim();
+        const bytes = ByteRun.exec(line.slice(hexAt))?.[0].trim() ?? "";
+        if (number === "") {
             const last = statements.at(-1);
-            const continued = fields.slice(2).find((field) => field !== "") ?? "";
-            if (kind === ">" && last && ByteList.test(continued))
-                last.data.push(...continued.split(" ").map((byte) => parseInt(byte, 16)));
+            if (kind === ">" && last && bytes !== "")
+                last.data.push(...bytes.split(" ").map((byte) => parseInt(byte, 16)));
             continue;
         }
-        const line = Number(fields[0]);
-        if (kind !== "=" && isBytes) {
+        const text = sourceText(file, Number(number));
+        if (kind !== "=" && bytes !== "") {
             statements.push({
                 address: parseInt(rest, 16),
                 data: bytes.split(" ").map((byte) => parseInt(byte, 16)),
                 text,
                 file,
-                line,
+                line: Number(number),
                 code: kind === ".",
             });
         }
         const name = Definition.exec(text)?.[1];
         if (name === undefined || isMnemonic(name)) continue;
-        const label = !Assignment.test(text.slice(name.length));
         const constant = Constant.exec(rest);
         const value =
-            kind === "="
-                ? constant
-                    ? constant[1]
-                        ? parseInt(constant[1], 16)
-                        : Number(constant[2])
-                    : NaN
-                : parseInt(rest, 16);
-        const key = `${name}\0${file}\0${line}`;
-        if (Number.isNaN(value) || defined.has(key)) continue;
-        defined.add(key);
-        definitions.push({ name, value, label: kind !== "=" && label, file, line });
+            kind === "=" ? (constant?.[1] ? parseInt(constant[1], 16) : Number(constant?.[2])) : parseInt(rest, 16);
+        if (Number.isNaN(value)) continue;
+        const label = kind !== "=" && !Assignment.test(text.slice(name.length));
+        definitions.push({ name, value, label, file, line: Number(number) });
     }
     return { statements, definitions };
 }
@@ -112,10 +122,11 @@ export function tassVersion(tass) {
  * (the listing covers every output section, and others may share its addresses), and the names defined once: a
  * name that blocks each define for themselves (`loop`) names no one address, so it is left out.
  * @param {{listing: string, binary: Uint8Array, base: number}} run
+ * @param {(file: string, line: number) => string} sourceText - a source's line, as parseListing takes it
  * @returns {{base: number, binary: Uint8Array, statements: object[], definitions: object[]}}
  */
-export function readBuild({ listing, binary, base }) {
-    const parsed = parseListing(listing);
+export function readBuild({ listing, binary, base }, sourceText) {
+    const parsed = parseListing(listing, sourceText);
     const statements = parsed.statements.filter(
         ({ address, data }) =>
             address >= base &&
@@ -157,11 +168,19 @@ export function assemble(workDir, { assemble: source, section, base }, options, 
         throw new Error(`64tass failed on ${source}: ${run.stderr?.trim() || run.error?.message}`, {
             cause: run.error,
         });
-    return readBuild({
-        listing: readFileSync(listing, "latin1"),
-        binary: new Uint8Array(readFileSync(output)),
-        base,
-    });
+    const texts = new Map();
+    const sourceText = (file, line) => {
+        if (!texts.has(file)) texts.set(file, readFileSync(path.join(workDir, file), "latin1").split(/\r\n|\r|\n/));
+        return texts.get(file)[line - 1] ?? "";
+    };
+    return readBuild(
+        {
+            listing: readFileSync(listing, "latin1"),
+            binary: new Uint8Array(readFileSync(output)),
+            base,
+        },
+        sourceText,
+    );
 }
 
 /**
@@ -181,6 +200,13 @@ export async function withTassBuild(config, { source, tass } = {}, use) {
         checkCommit(config.source, sourceDir);
         const workDir = path.join(temp, "work");
         cpSync(sourceDir, workDir, { recursive: true, filter: (from) => path.basename(from) !== GitDir });
+        const sections = new Map();
+        for (const { assemble: source, section, base } of config.sets) {
+            const asked = `${section} at ${base}`;
+            if (sections.get(source) !== undefined && sections.get(source) !== asked)
+                throw new Error(`${source} is assembled as ${sections.get(source)} and as ${asked}`);
+            sections.set(source, asked);
+        }
         const builds = new Map(
             config.sets.map((spec) => [
                 spec.assemble,

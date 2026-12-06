@@ -442,10 +442,11 @@ from it, and reads a source as below. Debian's and Ubuntu's `64tass` package is 
 
 The build assembles each version's source in a copy of the checkout with `-L` for the listing (and `--line-numbers
 --verbose-list`, so every line has its bytes and its file), and `-o` with the version's `section` for the ROM. The
-listing is the only thing it reads: each line says where it came from (so a name defined in an included file links to
-that file), a label's address is on its own line, and a constant's value is `=` its value. A listing's columns are as
-wide as its widest line, so the bytes are found by their form, not their position. It keeps the statements whose bytes
-are the ROM's, since other sections may share its addresses.
+listing says, for each line, which file and line it came from (so a name defined in an included file links to that
+file), a label's address, a constant's value (`=` its value) and the bytes. It does not say its source line reliably
+where that has tabs, so the text of a line is the source's own, read from the checkout by that file and line. The
+listing's columns after the first few are as wide as its widest line, so the bytes are read from where the header puts
+them. It keeps the statements whose bytes are the ROM's, since other sections may share its addresses.
 
 A config has `"importer": "tass"` and what an ACME config has, with these differences:
 
@@ -454,8 +455,8 @@ A config has `"importer": "tass"` and what an ACME config has, with these differ
   and `romOffset` (where the ROM starts in that file, `"&0"` if omitted, for a Master's MOS, the first 16K of its image);
 - there are no `pages`; names link to their line in the file that defines them.
 
-A name that is defined more than once, as a block's own `loop` or `done` are, is left out, since a symbol set holds
-one address for a name. A name not at the start of a line isn't seen. Names that are placeholders (`LC000`) are for the
+A name that is defined more than once, as a block's own `loop` or `done` are, or a macro's label each time it's used,
+is left out, since a symbol set holds one address for a name. A name not at the start of a line isn't seen. Names that are placeholders (`LC000`) are for the
 config's `leaveOut`. A section that overlaps another's addresses is checked only where its bytes agree with the ROM's.
 
 ## The MOS
