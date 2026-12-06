@@ -23,7 +23,7 @@
     { "start": "0x00f8", "end": "0x00fc" },
     { "start": "0x0300", "end": "0x0400" }
   ],
-  "leaveOut": ["^L[0-9A-F]{4}$", "rts_?[0-9A-F]{4}$"],
+  "leaveOut": ["^L[0-9A-F]{4}$", "rts_?[0-9A-Fa-f]{4}$"],
   "bytesPerAnchor": 4096,
   "spreadAnchors": 4,
   "check": "bbc-master-mos-check.js",

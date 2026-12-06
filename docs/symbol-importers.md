@@ -500,7 +500,7 @@ ROM.
 `bbc-master-mos.json` makes the Master's `bbc-master-mos-3.20` from [Tom Seddon's disassembly](https://github.com/tom-seddon/acorn_mos_disassembly),
 assembled with 64tass from `mos320.s65` into the first 16K of jsbeeb's `master/mos3.20`, byte for byte. Its names are
 mostly Tom's own, and its `licence` is CC-BY-NC-4.0 for the names of Toby's and Robert's it also holds; the `notice`
-says who agreed to what. Its placeholders (`LC000`) and the `rts` names that only repeat an address are left out. Its
+says who agreed to what. Its placeholders (`LC000`) and the names that end in `rts` and an address (`rtsC035`) are left out. Its
 in-memory check stops in the VDU driver, since `&C000-&DFFF` reads as RAM at BASIC's prompt. The set's top page differs
 from the Compact's OS 5.1 in 32 bytes, so does not match it too.
 
