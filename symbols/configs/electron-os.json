@@ -3,7 +3,7 @@
   "name": "Electron OS",
   "importer": "tass",
   "licence": "CC-BY-NC-4.0",
-  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" About 90 of the names are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence; about 30 names are also in it, almost all of them OS and hardware names that Toby's sources use too.",
+  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" 33 of the names in the sets are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence; 17 of the names in the sets are also in it, 13 of them OS and hardware names that Toby's sources use too, and four (`OSWRCR`, `NMIV`, `RSTV`, `IRQV`) that I found only there.",
   "home": "https://github.com/tom-seddon/electron_os_disassembly",
   "source": {
     "repository": "https://github.com/tom-seddon/electron_os_disassembly",
@@ -13,38 +13,8 @@
   "tassOptions": ["--m6502", "--nostart", "--case-sensitive", "-Wall"],
   "globals": [
     {
-      "start": "0x00ec",
-      "end": "0x00f8"
-    },
-    {
-      "start": "0x00fc",
-      "end": "0x0100"
-    },
-    {
       "start": "0x0200",
       "end": "0x0300"
-    },
-    {
-      "start": "0x0d00",
-      "end": "0x0e00"
-    },
-    {
-      "start": "0xfc00",
-      "end": "0xff00"
-    }
-  ],
-  "workspace": [
-    {
-      "start": "0x00d0",
-      "end": "0x00ec"
-    },
-    {
-      "start": "0x00f8",
-      "end": "0x00fc"
-    },
-    {
-      "start": "0x0300",
-      "end": "0x0400"
     }
   ],
   "leaveOut": ["^L[0-9A-F]{4}(_\\d+)?$", "rts_?[0-9A-Fa-f]{4}$"],

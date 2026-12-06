@@ -805,7 +805,7 @@ ROM. 1.10 on the Master Turbo and 1.20 on the 6502 are not in jsbeeb, so they ha
 from [Tom Seddon's disassembly](https://github.com/tom-seddon/electron_os_disassembly), a work in progress whose labels are
 mostly addresses, so each set has about 150 names in `&C000-&FC00` and 26 in the top page. jsbeeb has no Electron and no
 Electron ROM, so the config names them by URL and key: 1.00 is mdfs.net's `ELK100`, which is Tom's `orig/elk100.rom` except in the
-I/O page `&FC00-&FEFF`, which it fills with `&FF`, so the regions stop there, and 3.00 is Tom's own `orig/os300.rom`
+I/O page `&FC00-&FEFF`, where it has almost only `&FF` and Tom's has code and text, so the regions stop there, and 3.00 is Tom's own `orig/os300.rom`
 at the pinned commit. Tom's other two ROMs (unreleased, from Slogger's old stock) have no sets. `leaveOut` drops the
 placeholders, including the `_300` ones. The importer checks each set against every ROM jsbeeb has and the other
 version, and the in-memory check, on a B and a Master, only shows the sets matching nowhere.
