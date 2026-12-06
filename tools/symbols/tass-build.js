@@ -133,6 +133,10 @@ export function readBuild({ listing, binary, base }, sourceText) {
             address + data.length <= base + binary.length &&
             data.every((byte, i) => byte === binary[address - base + i]),
     );
+    if (statements.length === 0)
+        throw new Error(
+            `No statement of the listing is in the ROM at ${base.toString(16)}: is the section and base right?`,
+        );
     const times = new Map();
     for (const { name } of parsed.definitions) times.set(name, (times.get(name) ?? 0) + 1);
     return { base, binary, statements, definitions: parsed.definitions.filter(({ name }) => times.get(name) === 1) };

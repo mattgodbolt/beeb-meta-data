@@ -33,8 +33,8 @@ Every Monday, [the weekly refresh](../.github/workflows/refresh.yml) runs `tools
 config's pins to their latest: a `commit` to the head of its `branch`, or of the repository's default branch if the
 config doesn't name one, and a level7 config's `sha256` to what its page hashes to now. It remakes the sets each move
 changes and runs the checks below on every title whose sets changed (the in-memory check where the config has one,
-and the corpus check for all but acornaeology, ACME and 64tass configs), and keeps a move only if all of that passes. The
-system sets move last and remake every config but a level7 one whose page changed and whose move failed (every one,
+and the corpus check for all but acornaeology, ACME and 64tass configs), and keeps a move only if all of that passes.
+The system sets move last and remake every config but a level7 one whose page changed and whose move failed (every one,
 even when the run names only some). A source whose root `LICENSE`, `LICENCE` or `COPYING`, or the config's
 `licenceFile`, changed isn't moved, since its `notice` has to be read again. The refresh opens a pull request with
 what it kept, saying what moved and what didn't and why, and a refused or failed move fails the run, so it shows in
@@ -80,8 +80,8 @@ them all, since every set has to regenerate unchanged (`npm run reimport-all -- 
 - 64tass: Debian's and Ubuntu's `64tass` package is 1.59.
 - py8dis: nothing to get, since the importer fetches the commit the config names; Python 3 runs it.
 
-Build them outside the repository and pass them as `$BARON`, `$BEEBASM`, `$ACME` and `$TASS`, rather than trusting whatever
-`baron` or `beebasm` is on the `PATH`; Ubuntu's snap beebasm is too old.
+Build them outside the repository and pass them as `$BARON`, `$BEEBASM`, `$ACME` and `$TASS`, rather than trusting
+whatever `baron` or `beebasm` is on the `PATH`; Ubuntu's snap beebasm is too old.
 
 Baron before 0.5.0 wrote a flat symbol dump, which the importer refuses. The in-memory check doesn't read the dumps,
 so any baron that builds the source does for that. For beebasm, the sets here were made with
@@ -452,12 +452,15 @@ A config has `"importer": "tass"` and what an ACME config has, with these differ
 
 - `tassOptions`, 64tass's options for every version (`--m65c02`, `--nostart` and `--case-sensitive`, say);
 - each set has `assemble`, `section` (the output section that is its ROM), `base` (where it runs, `"&C000"`), `rom`,
-  and `romOffset` (where the ROM starts in that file, `"&0"` if omitted, for a Master's MOS, the first 16K of its image);
+  and `romOffset` (where the ROM starts in that file, `"&0"` if omitted; a Master's MOS is the first 16K of its
+  image);
 - there are no `pages`; names link to their line in the file that defines them.
 
 A name that is defined more than once, as a block's own `loop` or `done` are, or a macro's label each time it's used,
-is left out, since a symbol set holds one address for a name. A name not at the start of a line isn't seen. Names that are placeholders (`LC000`) are for the
-config's `leaveOut`. A section that overlaps another's addresses is checked only where its bytes agree with the ROM's.
+is left out, since a symbol set holds one address for a name. A name not at the start of a line isn't seen. Names that
+are placeholders (`LC000`) are for the config's `leaveOut`. A section that overlaps another's addresses is checked only
+where its bytes agree with the ROM's, and its labels aren't filtered, so a clashing name there is the config's
+`leaveOut` to remove. No statement in the ROM at all is an error.
 
 ## The MOS
 

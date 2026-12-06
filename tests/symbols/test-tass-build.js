@@ -161,6 +161,15 @@ describe("readBuild", () => {
     });
 });
 
+describe("readBuild with nothing in the ROM", () => {
+    it("refuses a base or a section that none of the listing's statements are in", () => {
+        const binary = Uint8Array.from([0xa9, 0x01]);
+        expect(() => readBuild({ listing: Listing, binary, base: 0x8000 }, sourceText)).toThrow(
+            /is the section and base right/,
+        );
+    });
+});
+
 describe("tassVersion", () => {
     const fake = (output) => {
         const dir = mkdtempSync(path.join(tmpdir(), "symbols-tass-test-"));
