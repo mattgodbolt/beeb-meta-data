@@ -224,7 +224,7 @@ another model, a second processor, or no SHIFT+BREAK, or for an assembled title 
 and, at each moment a scenario picks, lists the regions whose anchors all match, in whatever is paged in or in the
 sideways bank the moment names (`bank`), or a Master's shadow or main RAM (`shadow: true` or `false`). A moment fails
 unless that's exactly the regions expected, or if two matching regions overlap (of one set or two), since the debugger
-then shows neither. A config can name a UEF `tape` as it names a `disc`, by the zip's URL, the image in it and its tape
+then shows neither. A config (an assembled title's too) can name a UEF `tape` as it names a `disc`, by the zip's URL, the image in it and its tape
 key. The check runs its first program with `*TAPE` and `CHAIN""` when the config has no disc, or the scenario's
 `machines` entry says `tape: true`; otherwise it boots the disc.
 
@@ -784,6 +784,18 @@ from the title screen through the load to the hero menu and on into random play 
 this code in the Master disc, the sideways RAM hack and the Master disc's Model B side, byte for byte for `upper` and
 `heroes`, which are the same game; `core` was 87% identical to the Master's `Dunj4` until `bytesPerAnchor` asked for
 more anchors, which put some in the part that differs.
+
+`dunjunz-master.json` and `dunjunz-tape.json` name the code of two other releases that differs from the Model B
+disc's, as sets of their own. The Master side's game is nine files that each run where they load. Its `core-b`
+(`Dunj4`, `&0E00-&1FFF`) and its four files in HAZEL (`&C500-&D8FF`: the joystick handler, `Table`, the music and the
+sprite plotter's copy) are the set. `Dunj3`'s plotter is left out, since the game overwrites it with a jump to the HAZEL
+copy before the first level, and `Coder`'s hero menu has no names yet. `Dunj5` and `Dunj2` are the Model B game's
+`upper` and `heroes`, so the Master's check lists those sets too. It boots and anchors on the repository's own
+`Dunjunz_D1S1` image of the Master side, since Stairway to Hell's disc is only the Model B side. The cassette's
+`Dunjunz4` is the disc's `core` with other level loading code, and its `DUNK` the images; its `Dunjunz3` and `Dunjunz5`
+are the Model B game's `heroes` and `upper` byte for byte. The check boots Stairway to Hell's tape to the hero menu,
+which takes over twelve minutes of emulated time and a couple of minutes to run. Ole's crack of the cassette and the
+sideways RAM hack have no sets yet.
 
 ## level7's disassemblies
 
