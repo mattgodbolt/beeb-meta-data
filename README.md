@@ -16,14 +16,14 @@ from. It's made from the configs and sets, so it's always current.
 
 ## Layout
 
-| Path              | What                                                                                          |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `symbols/`        | The sets, their index, and each title's import config ([README](symbols/README.md))           |
-| `tools/symbols/`  | Importers (baron, beebasm, py8dis, acornaeology, ACME, level7), the index build, the checks   |
-| `tools/registry/` | Experiments for records: fingerprints, the corpus survey ([README](tools/registry/README.md)) |
-| `tools/dist.js`   | Lays out what's published, under `dist/meta/`                                                 |
-| `docs/`           | The reference docs, below                                                                     |
-| `tests/`          | Unit tests for all of the above, and the real sets against jsbeeb's real ROMs                 |
+| Path              | What                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `symbols/`        | The sets, their index, and each title's import config ([README](symbols/README.md))                 |
+| `tools/symbols/`  | Importers (baron, beebasm, py8dis, acornaeology, ACME, 64tass, level7), the index build, the checks |
+| `tools/registry/` | Experiments for records: fingerprints, the corpus survey ([README](tools/registry/README.md))       |
+| `tools/dist.js`   | Lays out what's published, under `dist/meta/`                                                       |
+| `docs/`           | The reference docs, below                                                                           |
+| `tests/`          | Unit tests for all of the above, and the real sets against jsbeeb's real ROMs                       |
 
 The tools use jsbeeb as a library (its symbol-set parser, its disc code and a headless machine) at the version
 `package-lock.json` locks, so the checks here are the ones the client makes.

@@ -22,6 +22,7 @@ node tools/symbols/import-beebasm.js --config symbols/configs/nevryon.json
 node tools/symbols/import-py8dis.js --config symbols/configs/repton2.json
 node tools/symbols/import-acornaeology.js --config symbols/configs/bbc-basic.json
 node tools/symbols/import-acme.js --config symbols/configs/<title>.json
+node tools/symbols/import-tass.js --config symbols/configs/<title>.json
 node tools/symbols/build-index.js
 ```
 
@@ -32,8 +33,8 @@ Every Monday, [the weekly refresh](../.github/workflows/refresh.yml) runs `tools
 config's pins to their latest: a `commit` to the head of its `branch`, or of the repository's default branch if the
 config doesn't name one, and a level7 config's `sha256` to what its page hashes to now. It remakes the sets each move
 changes and runs the checks below on every title whose sets changed (the in-memory check where the config has one,
-and the corpus check for all but acornaeology and ACME configs), and keeps a move only if all of that passes. The
-system sets move last and remake every config but a level7 one whose page changed and whose move failed (every one,
+and the corpus check for all but acornaeology, ACME and 64tass configs), and keeps a move only if all of that passes.
+The system sets move last and remake every config but a level7 one whose page changed and whose move failed (every one,
 even when the run names only some). A source whose root `LICENSE`, `LICENCE` or `COPYING`, or the config's
 `licenceFile`, changed isn't moved, since its `notice` has to be read again. The refresh opens a pull request with
 what it kept, saying what moved and what didn't and why, and a refused or failed move fails the run, so it shows in
@@ -64,6 +65,7 @@ The tools each importer needs, and where it looks for them:
 | `import-py8dis.js`       | Python 3, and py8dis  | `--python`, `$PYTHON`, else `python3`         |
 | `import-acornaeology.js` | the network           | jsbeeb's ROMs come from `node_modules/jsbeeb` |
 | `import-acme.js`         | ACME 0.97 or later    | `--acme`, `$ACME`, else `acme`                |
+| `import-tass.js`         | 64tass 1.59 or later  | `--tass`, `$TASS`, else `64tass`              |
 | `import-level7.js`       | the network           | `--source`, a copy of the disassembly         |
 
 Getting them, if they aren't on the `PATH` already. A title only needs its own importer's; an importer change needs
@@ -75,10 +77,11 @@ them all, since every set has to regenerate unchanged (`npm run reimport-all -- 
 - beebasm: clone [stardot/beebasm](https://github.com/stardot/beebasm), check out `ca2cc5f`, and `make code` in its
   `src`. It's `beebasm` at the top of the checkout.
 - ACME: Debian's and Ubuntu's `acme` package is 0.97.
+- 64tass: Debian's and Ubuntu's `64tass` package is 1.59.
 - py8dis: nothing to get, since the importer fetches the commit the config names; Python 3 runs it.
 
-Build them outside the repository and pass them as `$BARON`, `$BEEBASM` and `$ACME`, rather than trusting whatever
-`baron` or `beebasm` is on the `PATH`; Ubuntu's snap beebasm is too old.
+Build them outside the repository and pass them as `$BARON`, `$BEEBASM`, `$ACME` and `$TASS`, rather than trusting
+whatever `baron` or `beebasm` is on the `PATH`; Ubuntu's snap beebasm is too old.
 
 Baron before 0.5.0 wrote a flat symbol dump, which the importer refuses. The in-memory check doesn't read the dumps,
 so any baron that builds the source does for that. For beebasm, the sets here were made with
@@ -442,6 +445,34 @@ Anchors are chosen and every ROM is matched as for acornaeology.
 Only the names in the source the config names are read, not those of files it includes, and a source of a program loaded
 from disc has no config of this kind yet. A read register and a write register at one address get one name, the one the
 most instructions use.
+
+## 64tass sources
+
+`import-tass.js` makes a set per version of a ROM from [64tass](https://sourceforge.net/projects/tass64/) sources, one
+config per repository, and is `import-acme.js` with a different build: it takes the sets, anchors, globals and links
+from it, and reads a source as below. Debian's and Ubuntu's `64tass` package is 1.59.
+
+The build assembles each version's source in a copy of the checkout with `-L` for the listing (and `--line-numbers
+--verbose-list`, so every line has its bytes and its file), and `-o` with the version's `section` for the ROM. The
+listing says, for each line, which file and line it came from (so a name defined in an included file links to that
+file), a label's address, a constant's value (`=` its value) and the bytes. It does not say its source line reliably
+where that has tabs, so the text of a line is the source's own, read from the checkout by that file and line. The
+listing's columns after the first few are as wide as its widest line, so the bytes are read from where the header puts
+them. It keeps the statements whose bytes are the ROM's, since other sections may share its addresses.
+
+A config has `"importer": "tass"` and what an ACME config has, with these differences:
+
+- `tassOptions`, 64tass's options for every version (`--m65c02`, `--nostart` and `--case-sensitive`, say);
+- each set has `assemble`, `section` (the output section that is its ROM), `base` (where it runs, `"&C000"`), `rom`,
+  and `romOffset` (where the ROM starts in that file, `"&0"` if omitted; a Master's MOS is the first 16K of its
+  image);
+- there are no `pages`; names link to their line in the file that defines them.
+
+A name that is defined more than once, as a block's own `loop` or `done` are, or a macro's label each time it's used,
+is left out, since a symbol set holds one address for a name. A name not at the start of a line isn't seen. Names that
+are placeholders (`LC000`) are for the config's `leaveOut`. A section that overlaps another's addresses is checked only
+where its bytes agree with the ROM's, and its labels aren't filtered, so a clashing name there is the config's
+`leaveOut` to remove. No statement in the ROM at all is an error.
 
 ## The MOS
 

@@ -21,7 +21,7 @@ import { changedSets, configFiles, readSetFiles, runImporter, SetsDir, systemFir
 const RepoDir = fileURLToPath(new URL("../../", import.meta.url));
 const ToolsDir = fileURLToPath(new URL(".", import.meta.url));
 const CorpusDir = path.join(RepoDir, ".registry-corpus");
-const NoCorpusCheck = ["acme", "acornaeology"];
+const NoCorpusCheck = ["acme", "acornaeology", "tass"];
 const FailureLines = 30;
 const ShortSha = 7;
 const MaxOutputBytes = 256 * 1024 * 1024;

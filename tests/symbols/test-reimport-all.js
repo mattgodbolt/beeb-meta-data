@@ -9,6 +9,7 @@ describe("importerScript", () => {
     it.each([
         [{ importer: "acornaeology" }, "import-acornaeology.js"],
         [{ importer: "acme" }, "import-acme.js"],
+        [{ importer: "tass" }, "import-tass.js"],
         [{ importer: "level7" }, "import-level7.js"],
         [{ py8dis: {}, source: {} }, "import-py8dis.js"],
         [{ source: { assembler: "beebasm" } }, "import-beebasm.js"],

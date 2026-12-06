@@ -239,9 +239,9 @@ export function importAcmeSet(config, spec, build, { rom, otherRoms, systemGloba
 
     const definedAt = pages ?? new Map();
     if (!pages)
-        for (const { name, line } of definitions) {
+        for (const { name, line, file } of definitions) {
             if (!definedAt.has(nameOf(name))) definedAt.set(nameOf(name), []);
-            definedAt.get(nameOf(name)).push(`${spec.assemble}#L${line}`);
+            definedAt.get(nameOf(name)).push(`${file ?? spec.assemble}#L${line}`);
         }
     const every = [...regions.flatMap((region) => [...region.symbols.keys()]), ...globals.keys(), ...workspace.keys()];
     const places = onePlaceEach(spec.id, every, definedAt, errors);
