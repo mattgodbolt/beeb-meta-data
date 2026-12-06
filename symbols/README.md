@@ -19,6 +19,7 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `bbc-b-mos-*.json`, `bbc-bplus-mos-2.00.json` | [TobyLobster's MOS reassemblies](https://github.com/TobyLobster/mos)                              | `import-acme.js`         |
 | `bbc-master-mos-*.json`                       | [Tom Seddon's Master MOS](https://github.com/tom-seddon/acorn_mos_disassembly)                    | `import-tass.js`         |
 | `copro-os-*.json`                             | [Tom Seddon's second processor OS](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly) | `import-tass.js`         |
+| `electron-os-*.json`                          | [Tom Seddon's Electron OS](https://github.com/tom-seddon/electron_os_disassembly)                 | `import-tass.js`         |
 | `bbc-basic-2.json`                            | [acornaeology's BBC BASIC II](https://github.com/acornaeology/bbc-basic)                          | `import-acornaeology.js` |
 | `nfs-*.json`, `anfs-*.json`                   | [acornaeology's NFS and ANFS](https://github.com/acornaeology/acorn-nfs)                          | `import-acornaeology.js` |
 | `pipeline-*.json`                             | [PIPELINE's source](https://github.com/mattgodbolt/pipeline-disasm)                               | `import-baron.js`        |

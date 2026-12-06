@@ -160,3 +160,6 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
   - BBC Micro MOS 1.20 (US), names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos120us.html)
   - BBC Micro MOS 1.20 (German), names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos120de.html)
   - BBC Micro MOS 0.10, names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos010.html)
+- **Electron OS** (CC-BY-NC-4.0)
+  - Electron OS 1.00, names from [tom-seddon/electron\_os\_disassembly](https://github.com/tom-seddon/electron_os_disassembly/blob/f07f7f9f284e61ad75264faef0aef5ebf1f52952/elk100.s65)
+  - Electron OS 3.00 (Slogger's), names from [tom-seddon/electron\_os\_disassembly](https://github.com/tom-seddon/electron_os_disassembly/blob/f07f7f9f284e61ad75264faef0aef5ebf1f52952/os300.s65)
