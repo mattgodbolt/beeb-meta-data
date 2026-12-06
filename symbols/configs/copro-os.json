@@ -1,0 +1,62 @@
+{
+  "id": "copro-os",
+  "name": "6502 second processor OS",
+  "importer": "tass",
+  "licence": "CC-BY-NC-4.0",
+  "notice": "The names are Tom Seddon's, from his disassembly of the 6502 second processor's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" About 40 of the names are also in Toby Nelson's (TobyLobster) MOS reassemblies, most of them the OS's vector and entry point names, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Acorn's published source for this ROM, at https://github.com/stardot/Acorn6502TubeROM, has no licence, and a few of the OS entry point names here are also used there.",
+  "home": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly",
+  "source": {
+    "repository": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly",
+    "commit": "6f9003f797a551055a67cda182742dc818c0584c"
+  },
+  "system": false,
+  "tassOptions": ["--nostart", "--case-sensitive", "-Wall"],
+  "bytesPerAnchor": 512,
+  "spreadAnchors": 8,
+  "sets": [
+    {
+      "id": "6502-1.10",
+      "title": "6502 second processor OS 1.10",
+      "assemble": "src/normal_v1.10.s65",
+      "base": "&F000",
+      "romFrom": "&F800",
+      "rom": "tube/6502Tube.rom",
+      "home": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly/blob/master/src/normal_v1.10.s65",
+      "regions": [
+        {
+          "name": "main",
+          "from": "&F800",
+          "to": "&10000"
+        }
+      ]
+    },
+    {
+      "id": "master-1.20",
+      "title": "65C102 second processor OS 1.20",
+      "assemble": "src/master_v1.20.s65",
+      "base": "&F000",
+      "romFrom": "&F800",
+      "rom": "tube/65C102Tube.rom",
+      "home": "https://github.com/tom-seddon/acorn_6502_copro_os_disassembly/blob/master/src/master_v1.20.s65",
+      "regions": [
+        {
+          "name": "main",
+          "from": "&F800",
+          "to": "&10000"
+        }
+      ]
+    }
+  ],
+  "leaveOut": ["^L[0-9A-F]{4}$", "^locret_[0-9A-F]{4}$"],
+  "globals": [
+    {
+      "start": "0x00ee",
+      "end": "0x0100"
+    },
+    {
+      "start": "0x0200",
+      "end": "0x0222"
+    }
+  ],
+  "check": "copro-os-check.js"
+}

@@ -243,6 +243,15 @@ describe.skipIf(!hasTass)("assemble and withTassBuild, with 64tass (set TASS to 
         });
     });
 
+    it("takes the default output of a source with no section", async () => {
+        await withSources((dir) => {
+            writeFileSync(path.join(dir, "t.s65"), "*=$f000\n        .byte 1, 2\nend:      rts\n");
+            const built = assemble(dir, { assemble: "t.s65", base: 0xf000 }, ["--nostart", "--case-sensitive"], Tass);
+            expect(Array.from(built.binary)).toEqual([1, 2, 0x60]);
+            expect(built.definitions.map(({ name, value }) => [name, value])).toEqual([["end", 0xf002]]);
+        });
+    });
+
     it("says what 64tass says when a source doesn't assemble", async () => {
         await withSources((dir) => {
             writeFileSync(path.join(dir, "t.s65"), "        lda nothing\n");
