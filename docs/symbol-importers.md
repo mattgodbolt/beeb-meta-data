@@ -724,6 +724,15 @@ globals. The repository's `bbc/stipple256.ssd` is what the source builds, and th
 `submission/mona-stipple.ssd`, holds the same MONASTP. `bbc/stipple.ssd`, the larger player the intro was cut down
 from, has no set. The in-memory check runs it on a Master until the picture is done.
 
+## Rocket BBC
+
+`symbols/configs/rocket-beeb.json` makes one set, `demo`, from [rocket-beeb](https://github.com/kieranhj/rocket-beeb),
+Kieran Connell's demo of the Rocket sync editor with a VGM music player, under his MIT licence: one region over Main, the whole program. Its music
+player (`lib/vgcplayer.asm` and its headers) is Simon Morris's [vgm-player-bbc](https://github.com/simondotm/vgm-player-bbc),
+also MIT, so the notice quotes both (`rocket-beeb.asm` keeps Simon's header too). The repository's `rocket-beeb.ssd` is what the source builds. The disc only
+installs the player, so the in-memory check types `CALL &2003` (its play entry) at the BASIC prompt and runs to the first
+music update and a few seconds beyond.
+
 ## Raster FX
 
 `symbols/configs/raster-fx.json` makes one set, `demo`, from [raster-fx](https://github.com/kieranhj/raster-fx), Kieran
