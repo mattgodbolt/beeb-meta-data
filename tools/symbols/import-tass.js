@@ -32,6 +32,30 @@ import { TassOptions, TassUsage, withTassBuild } from "./tass-build.js";
 
 const Importer = "tass";
 
+/**
+ * The builds with each version's source cut to the part its ROM image holds, where the spec's `romFrom` says the
+ * image starts (a 2K image of a ROM whose source assembles 4K), keeping the statements and definitions in it.
+ */
+export function cropBuilds(config, builds) {
+    const cropped = new Map(builds);
+    for (const spec of config.sets) {
+        if (spec.romFrom === undefined) continue;
+        const from = evaluate(spec.romFrom, () => undefined);
+        const build = builds.get(spec.assemble);
+        const { base, binary } = build;
+        if (from < base || from >= base + binary.length)
+            throw new Error(`${spec.id}: romFrom ${spec.romFrom} isn't inside ${spec.assemble}'s ROM`);
+        const end = base + binary.length;
+        cropped.set(spec.assemble, {
+            base: from,
+            binary: binary.subarray(from - base),
+            statements: build.statements.filter(({ address, data }) => address >= from && address + data.length <= end),
+            definitions: build.definitions,
+        });
+    }
+    return cropped;
+}
+
 /** The ROM of each version: its file's bytes from `romOffset`, as many as the version's source assembles. */
 export function romsOf(config, files, builds) {
     return config.sets.map((spec, i) => {
@@ -61,8 +85,9 @@ async function main() {
         (config.otherRoms ?? []).map(async (rom) => ({ name: romName(rom), bytes: await fetchRom(rom) })),
     );
     const jsbeebRoms = otherRomsThan(null, 1);
-    return withTassBuild(config, values, async ({ builds, tass }) => {
-        console.log(`Assembled ${builds.size} sources with ${tass}`);
+    return withTassBuild(config, values, async ({ builds: assembled, tass }) => {
+        console.log(`Assembled ${assembled.size} sources with ${tass}`);
+        const builds = cropBuilds(config, assembled);
         const roms = romsOf(config, files, builds);
         const imported = importAcme(config, builds, roms, [...jsbeebRoms, ...copies], {
             system: config.system ? new Map() : systemGlobals(),

@@ -463,9 +463,11 @@ them. It keeps the statements whose bytes are the ROM's, since other sections ma
 A config has `"importer": "tass"` and what an ACME config has, with these differences:
 
 - `tassOptions`, 64tass's options for every version (`--m65c02`, `--nostart` and `--case-sensitive`, say);
-- each set has `assemble`, `section` (the output section that is its ROM), `base` (where it runs, `"&C000"`), `rom`,
-  and `romOffset` (where the ROM starts in that file, `"&0"` if omitted; a Master's MOS is the first 16K of its
-  image);
+- each set has `assemble`, `section` (the output section that is its ROM; a source with no sections omits it and gives
+  its default output), `base` (where it runs, `"&C000"`), `rom` and `romOffset` (where the ROM starts in that file,
+  `"&0"` if omitted; a Master's MOS is the first 16K of its image);
+- a set can have `romFrom`, where its ROM image starts when that is only the end of what the source assembles (the 2K
+  ROM jsbeeb has of the second processor's 4K source);
 - there are no `pages`; names link to their line in the file that defines them.
 
 A name that is defined more than once, as a block's own `loop` or `done` are, or a macro's label each time it's used,
@@ -784,6 +786,18 @@ from the title screen through the load to the hero menu and on into random play 
 this code in the Master disc, the sideways RAM hack and the Master disc's Model B side, byte for byte for `upper` and
 `heroes`, which are the same game; `core` was 87% identical to the Master's `Dunj4` until `bytesPerAnchor` asked for
 more anchors, which put some in the part that differs.
+
+## The second processor OS
+
+`symbols/configs/copro-os.json` makes the 6502 second processor's `6502-1.10` and the Master Turbo's `master-1.20`
+from [Tom Seddon's disassembly](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly), each against the 2K
+ROM jsbeeb ships (`tube/6502Tube.rom`, `tube/65C102Tube.rom`), which is the top half of the 4K image the source
+assembles at `&F000` (its lower half is `&FF` fill, so `romFrom` is `&F800`). The names are the OS's entry points, its
+Tube protocol handlers and eight zero page names (`&EE-&FF`) as globals. The vectors and the two zero page names the
+host's MOS sets also name (`&F4`, `&FC`) are left out, since a name a system set already gives is dropped. `leaveOut` drops the placeholders (`LF8C0`) and
+`locret_` names. The ROM is in the second processor, so jsbeeb's host memory never shows it, and the in-memory check
+only shows the sets matching nowhere on a host; `tests/symbols/test-shipped-rom-sets.js` checks each set against its
+ROM. 1.10 on the Master Turbo and 1.20 on the 6502 are not in jsbeeb, so they have no set.
 
 ## level7's disassemblies
 

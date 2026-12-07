@@ -14,33 +14,34 @@ describes. None of this data is under this repository's GPL; each set has its ow
 
 ## Where each set comes from
 
-| Sets                                          | Source                                                                         | Importer                 |
-| --------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------ |
-| `bbc-b-mos-*.json`, `bbc-bplus-mos-2.00.json` | [TobyLobster's MOS reassemblies](https://github.com/TobyLobster/mos)           | `import-acme.js`         |
-| `bbc-master-mos-*.json`                       | [Tom Seddon's Master MOS](https://github.com/tom-seddon/acorn_mos_disassembly) | `import-tass.js`         |
-| `bbc-basic-2.json`                            | [acornaeology's BBC BASIC II](https://github.com/acornaeology/bbc-basic)       | `import-acornaeology.js` |
-| `nfs-*.json`, `anfs-*.json`                   | [acornaeology's NFS and ANFS](https://github.com/acornaeology/acorn-nfs)       | `import-acornaeology.js` |
-| `pipeline-*.json`                             | [PIPELINE's source](https://github.com/mattgodbolt/pipeline-disasm)            | `import-baron.js`        |
-| `scorched-earth-game.json`                    | [Scorched Earth's source](https://github.com/mattgodbolt/beeb-scorched-earth)  | `import-baron.js`        |
-| `nevryon-game.json`                           | [Nevryon's disassembly](https://github.com/waitingforvsync/nevryon)            | `import-beebasm.js`      |
-| `daredevil-demis-game.json`                   | [Daredevil Demis's source](https://github.com/mattgodbolt/daredevil-demis)     | `import-beebasm.js`      |
-| `frogman-*.json`                              | [Frogman's source](https://github.com/mattgodbolt/frogman)                     | `import-beebasm.js`      |
-| `xmos-rom.json`                               | [XMOS's source](https://github.com/mattgodbolt/xmos)                           | `import-beebasm.js`      |
-| `xmos-1992-rom.json`                          | [XMOS's source](https://github.com/mattgodbolt/xmos), its 1992 branch          | `import-beebasm.js`      |
-| `teletext-canvas-viewer.json`                 | [Teletext Canvas's source](https://github.com/kieranhj/teletext-canvas)        | `import-beebasm.js`      |
-| `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                | `import-beebasm.js`      |
-| `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                | `import-beebasm.js`      |
-| `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                 | `import-beebasm.js`      |
-| `nula-gallery-gallery.json`                   | [The VideoNuLA Gallery's source](https://github.com/bitshifters/bbc-nula)      | `import-beebasm.js`      |
-| `teletext-slojd-editor.json`                  | [Teletext Slojd's source](https://github.com/kieranhj/teletext-slojd)          | `import-beebasm.js`      |
-| `mode7-video-player.json`                     | [The MODE 7 video player's source](https://github.com/kieranhj/mode7-video)    | `import-beebasm.js`      |
-| `dunjunz-*.json`                              | [Dunjunz's disassembly](https://github.com/acornaeology/dunjunz)               | `import-beebasm.js`      |
-| `repton2-game.json`                           | [Repton 2's disassembly](https://github.com/gfoot/repton2disassembly)          | `import-py8dis.js`       |
-| `dfs-2.26-*.json`                             | [py8dis's DFS 2.26 example](https://github.com/ZornsLemma/py8dis)              | `import-py8dis.js`       |
-| `planb-game.json`                             | [py8dis's Plan B example](https://github.com/ZornsLemma/py8dis)                | `import-py8dis.js`       |
-| `chuckie-egg-game.json`                       | [py8dis's Chuckie Egg example](https://github.com/ZornsLemma/py8dis)           | `import-py8dis.js`       |
-| `lisp-4.06-rom.json`                          | [py8dis's LISP 4.06 example](https://github.com/ZornsLemma/py8dis)             | `import-py8dis.js`       |
-| the level7 titles' sets                       | [level7's disassemblies](https://www.level7.org.uk/miscellany/)                | `import-level7.js`       |
+| Sets                                          | Source                                                                                            | Importer                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------ |
+| `bbc-b-mos-*.json`, `bbc-bplus-mos-2.00.json` | [TobyLobster's MOS reassemblies](https://github.com/TobyLobster/mos)                              | `import-acme.js`         |
+| `bbc-master-mos-*.json`                       | [Tom Seddon's Master MOS](https://github.com/tom-seddon/acorn_mos_disassembly)                    | `import-tass.js`         |
+| `copro-os-*.json`                             | [Tom Seddon's second processor OS](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly) | `import-tass.js`         |
+| `bbc-basic-2.json`                            | [acornaeology's BBC BASIC II](https://github.com/acornaeology/bbc-basic)                          | `import-acornaeology.js` |
+| `nfs-*.json`, `anfs-*.json`                   | [acornaeology's NFS and ANFS](https://github.com/acornaeology/acorn-nfs)                          | `import-acornaeology.js` |
+| `pipeline-*.json`                             | [PIPELINE's source](https://github.com/mattgodbolt/pipeline-disasm)                               | `import-baron.js`        |
+| `scorched-earth-game.json`                    | [Scorched Earth's source](https://github.com/mattgodbolt/beeb-scorched-earth)                     | `import-baron.js`        |
+| `nevryon-game.json`                           | [Nevryon's disassembly](https://github.com/waitingforvsync/nevryon)                               | `import-beebasm.js`      |
+| `daredevil-demis-game.json`                   | [Daredevil Demis's source](https://github.com/mattgodbolt/daredevil-demis)                        | `import-beebasm.js`      |
+| `frogman-*.json`                              | [Frogman's source](https://github.com/mattgodbolt/frogman)                                        | `import-beebasm.js`      |
+| `xmos-rom.json`                               | [XMOS's source](https://github.com/mattgodbolt/xmos)                                              | `import-beebasm.js`      |
+| `xmos-1992-rom.json`                          | [XMOS's source](https://github.com/mattgodbolt/xmos), its 1992 branch                             | `import-beebasm.js`      |
+| `teletext-canvas-viewer.json`                 | [Teletext Canvas's source](https://github.com/kieranhj/teletext-canvas)                           | `import-beebasm.js`      |
+| `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                                   | `import-beebasm.js`      |
+| `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                                   | `import-beebasm.js`      |
+| `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                                    | `import-beebasm.js`      |
+| `nula-gallery-gallery.json`                   | [The VideoNuLA Gallery's source](https://github.com/bitshifters/bbc-nula)                         | `import-beebasm.js`      |
+| `teletext-slojd-editor.json`                  | [Teletext Slojd's source](https://github.com/kieranhj/teletext-slojd)                             | `import-beebasm.js`      |
+| `mode7-video-player.json`                     | [The MODE 7 video player's source](https://github.com/kieranhj/mode7-video)                       | `import-beebasm.js`      |
+| `dunjunz-*.json`                              | [Dunjunz's disassembly](https://github.com/acornaeology/dunjunz)                                  | `import-beebasm.js`      |
+| `repton2-game.json`                           | [Repton 2's disassembly](https://github.com/gfoot/repton2disassembly)                             | `import-py8dis.js`       |
+| `dfs-2.26-*.json`                             | [py8dis's DFS 2.26 example](https://github.com/ZornsLemma/py8dis)                                 | `import-py8dis.js`       |
+| `planb-game.json`                             | [py8dis's Plan B example](https://github.com/ZornsLemma/py8dis)                                   | `import-py8dis.js`       |
+| `chuckie-egg-game.json`                       | [py8dis's Chuckie Egg example](https://github.com/ZornsLemma/py8dis)                              | `import-py8dis.js`       |
+| `lisp-4.06-rom.json`                          | [py8dis's LISP 4.06 example](https://github.com/ZornsLemma/py8dis)                                | `import-py8dis.js`       |
+| the level7 titles' sets                       | [level7's disassemblies](https://www.level7.org.uk/miscellany/)                                   | `import-level7.js`       |
 
 The importers are under `tools/symbols/`, and each config pins its source's commit.
 [The importers' doc](../docs/symbol-importers.md) says how to remake and check each set.
