@@ -35,6 +35,8 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **Dunjunz** (smallshire-public-domain)
   - Dunjunz, names from [acornaeology/dunjunz](https://github.com/acornaeology/dunjunz)
   - Dunjunz (joystick), names from [acornaeology/dunjunz](https://github.com/acornaeology/dunjunz)
+- **Dunjunz (cassette)**, names from [acornaeology/dunjunz](https://github.com/acornaeology/dunjunz) (smallshire-public-domain)
+- **Dunjunz (Master)**, names from [acornaeology/dunjunz](https://github.com/acornaeology/dunjunz) (smallshire-public-domain)
 - **Eagle's Wing**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/eagles-wing-disassembly.txt) (level7-educational)
 - **Elixir**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/elixir-disassembly.txt) (level7-educational)
 - **Escape from Enthar Seven**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/escape-from-enthar-seven-disassembly.txt) (level7-educational)

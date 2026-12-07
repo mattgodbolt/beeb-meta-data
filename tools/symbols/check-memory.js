@@ -325,24 +325,25 @@ export async function withFetchedDisc(disc, use) {
 /**
  * Runs `use` with what a config's scenarios boot: for an assembled title, its build and checkout, with
  * `source.disc` in it if it names one; a disc the config's `disc` fetches from an archive, and a tape its
- * `tape` does; or neither, for a ROM's config that names none.
+ * `tape` does, for an assembled title too; or neither, for a ROM's config that names none.
  */
 async function withTitleDisc(config, options, use) {
+    const tape = config.tape === undefined ? null : { name: config.tape.image, data: await fetchTape(config.tape) };
     if (isAssembled(config)) {
-        if (config.source.disc === undefined && config.disc === undefined && config.rom === undefined)
-            throw new Error("The config names no disc to boot, in source.disc or disc, and no rom");
+        if (config.source.disc === undefined && config.disc === undefined && config.rom === undefined && !tape)
+            throw new Error("The config names no disc to boot, in source.disc or disc, and no rom or tape");
         return withTitleSource(config, options, async ({ sourceDir, filesDir, saved }) => {
             if (config.source.disc !== undefined || config.disc === undefined)
                 return use({
                     disc: config.source.disc === undefined ? null : path.join(sourceDir, config.source.disc),
+                    tape,
                     sourceDir,
                     filesDir,
                     saved,
                 });
-            return withFetchedDisc(config.disc, (disc) => use({ disc, sourceDir, filesDir, saved }));
+            return withFetchedDisc(config.disc, (disc) => use({ disc, tape, sourceDir, filesDir, saved }));
         });
     }
-    const tape = config.tape === undefined ? null : { name: config.tape.image, data: await fetchTape(config.tape) };
     if (config.disc === undefined) {
         if (!tape && config.rom === undefined && !config.sets?.some(({ rom }) => rom !== undefined))
             throw new Error("The config names no disc to boot, in source.disc or disc, and no tape");
