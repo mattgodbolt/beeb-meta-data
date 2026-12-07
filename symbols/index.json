@@ -1182,6 +1182,95 @@
       }
     },
     {
+      "url": "sets/dunjunz-master-game.json",
+      "licence": "LicenseRef-smallshire-public-domain",
+      "regions": {
+        "core-b": {
+          "start": "0x0e00",
+          "end": "0x2000",
+          "minAnchors": 9,
+          "anchors": [
+            { "at": "0x0e34", "bytes": "a201adff16290f" },
+            { "at": "0x110a", "bytes": "18a58f658d858f" },
+            { "at": "0x13a7", "bytes": "3c464a92a2c4" },
+            { "at": "0x147d", "bytes": "a97b8d381660" },
+            { "at": "0x16a0", "bytes": "a258a019a908" },
+            { "at": "0x1800", "bytes": "3f3f3e2a0014" },
+            { "at": "0x1a93", "bytes": "001535202a3f" },
+            { "at": "0x1cc0", "bytes": "20806ea2008e000d" },
+            { "at": "0x1e28", "bytes": "bde522f008a900" }
+          ]
+        },
+        "hazel-code": {
+          "start": "0xc500",
+          "end": "0xc56c",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0xc500", "bytes": "c981d065e0aa" }]
+        },
+        "hazel-table": {
+          "start": "0xc5a0",
+          "end": "0xc6f8",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0xc675", "bytes": "000002800500" }]
+        },
+        "hazel-music": {
+          "start": "0xc700",
+          "end": "0xd75a",
+          "minAnchors": 9,
+          "anchors": [
+            { "at": "0xc700", "bytes": "a26fa0c8a908" },
+            { "at": "0xc98c", "bytes": "00ff06044d1d" },
+            { "at": "0xcc33", "bytes": "045900005500" },
+            { "at": "0xcdb1", "bytes": "0061ff060459" },
+            { "at": "0xce77", "bytes": "045955006100" },
+            { "at": "0xd17d", "bytes": "041d09000000" },
+            { "at": "0xd23c", "bytes": "00ff0810001d" },
+            { "at": "0xd540", "bytes": "00ff07044d1d" },
+            { "at": "0xd6c1", "bytes": "0000ff070455" }
+          ]
+        },
+        "hazel-plot": {
+          "start": "0xd800",
+          "end": "0xd8ff",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0xd800", "bytes": "a67abde01a8578" }]
+        }
+      }
+    },
+    {
+      "url": "sets/dunjunz-tape-game.json",
+      "licence": "LicenseRef-smallshire-public-domain",
+      "regions": {
+        "images": {
+          "start": "0x0400",
+          "end": "0x0700",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x046b", "bytes": "a570c9b0d0e9" },
+            { "at": "0x05c9", "bytes": "a203bdfc06f006" }
+          ]
+        },
+        "core": {
+          "start": "0x08c0",
+          "end": "0x2000",
+          "minAnchors": 11,
+          "anchors": [
+            { "at": "0x0900", "bytes": "a67abde01a8578" },
+            { "at": "0x0ac0", "bytes": "2a0000020500" },
+            { "at": "0x0ea8", "bytes": "9df00fcad0fa" },
+            { "at": "0x110a", "bytes": "18a58f658d858f" },
+            { "at": "0x1400", "bytes": "20b115204614" },
+            { "at": "0x14a0", "bytes": "a200bd007d9d000d" },
+            { "at": "0x16a0", "bytes": "a258a019a908" },
+            { "at": "0x1878", "bytes": "3c00143c2828" },
+            { "at": "0x1a93", "bytes": "001535202a3f" },
+            { "at": "0x1cc0", "bytes": "20806ea2008e000d" },
+            { "at": "0x1e28", "bytes": "bde522f008a900" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/eagles-wing-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
