@@ -6,7 +6,7 @@
   "home": "https://github.com/acornaeology/dunjunz",
   "source": {
     "repository": "https://github.com/acornaeology/dunjunz",
-    "commit": "900c5ec1358b54de61a8e64e8258d837ba37aa65",
+    "commit": "c750cbb0799601bc59046182d4feee3d85679bfd",
     "assembler": "beebasm",
     "assemble": "versions/dunjunz-disc/output/dunjunz-disc.asm",
     "directory": "versions/dunjunz-disc/output"
