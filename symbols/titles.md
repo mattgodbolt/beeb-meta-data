@@ -126,6 +126,9 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 
 ## Sideways ROMs
 
+- **6502 second processor OS** (CC-BY-NC-4.0)
+  - 6502 second processor OS 1.10, names from [tom-seddon/acorn\_6502\_copro\_os\_disassembly](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly/blob/master/src/normal_v1.10.s65)
+  - 65C102 second processor OS 1.20, names from [tom-seddon/acorn\_6502\_copro\_os\_disassembly](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly/blob/master/src/master_v1.20.s65)
 - **Acorn DFS 2.26** (MIT)
   - Acorn DFS 2.26, names from [ZornsLemma/py8dis](https://github.com/ZornsLemma/py8dis/blob/914b2069853352d10f9c93ff747f2cc2a6414eb3/examples/python/dfs226.py)
   - Acorn Tube host, names from [ZornsLemma/py8dis](https://github.com/ZornsLemma/py8dis/blob/914b2069853352d10f9c93ff747f2cc2a6414eb3/examples/python/dfs226.py)

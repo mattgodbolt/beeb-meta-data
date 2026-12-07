@@ -144,9 +144,9 @@ export function readBuild({ listing, binary, base }, sourceText) {
 
 /**
  * Assembles one source of the work directory, its path from the root, as the config's options say, from the
- * root, and reads the ROM that the set's `section` outputs, at its `base`.
+ * root, and reads the ROM that the set's `section` outputs (the default output, if it names none), at its `base`.
  * @param {string} workDir
- * @param {{assemble: string, section: string, base: number}} spec
+ * @param {{assemble: string, section?: string, base: number}} spec
  * @param {string[]} options - the config's `tassOptions`
  */
 export function assemble(workDir, { assemble: source, section, base }, options, tass) {
@@ -161,8 +161,7 @@ export function assemble(workDir, { assemble: source, section, base }, options, 
             "-q",
             source,
             `-L${listing}`,
-            "--output-section",
-            section,
+            ...(section === undefined ? [] : ["--output-section", section]),
             "-o",
             output,
         ],

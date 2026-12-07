@@ -16,6 +16,7 @@ const OsBase = 0xc000;
 const OsSize = 0x4000;
 const SidewaysBase = 0x8000;
 const SidewaysSize = 0x4000;
+const CoproBase = 0xf800;
 
 describe("the shipped ROM sets", () => {
     beforeAll(() => setNodeBasePath(JsbeebDir));
@@ -178,6 +179,21 @@ describe("the shipped ROM sets", () => {
     ])("names %s's boot message from its own set", async (rom, title, address) => {
         const names = await namesFor(withMos(rom));
         expect(names.address(address)).toMatchObject({ name: "bootMessage", set: { title } });
+        expect(names.address(0xffee)?.name).toBe("OSWRCH");
+    });
+
+    const withCoproRom = (rom) => {
+        const memory = new Uint8Array(0x10000);
+        memory.set(readFileSync(path.join(RomsDir, rom)), CoproBase);
+        return (address) => memory[address];
+    };
+
+    it.each([
+        ["tube/6502Tube.rom", "6502 second processor OS 1.10"],
+        ["tube/65C102Tube.rom", "65C102 second processor OS 1.20"],
+    ])("names %s's code with its own set only, at the top of the second processor's memory", async (rom, title) => {
+        const names = await namesFor(withCoproRom(rom));
+        expect(names.sets.map((set) => set.title)).toEqual([title]);
         expect(names.address(0xffee)?.name).toBe("OSWRCH");
     });
 });
