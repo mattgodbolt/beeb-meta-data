@@ -29,6 +29,7 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `xmos-rom.json`                               | [XMOS's source](https://github.com/mattgodbolt/xmos)                                              | `import-beebasm.js`      |
 | `xmos-1992-rom.json`                          | [XMOS's source](https://github.com/mattgodbolt/xmos), its 1992 branch                             | `import-beebasm.js`      |
 | `teletext-canvas-viewer.json`                 | [Teletext Canvas's source](https://github.com/kieranhj/teletext-canvas)                           | `import-beebasm.js`      |
+| `raster-fx-demo.json`                         | [Raster FX's source](https://github.com/kieranhj/raster-fx)                                       | `import-beebasm.js`      |
 | `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                                   | `import-beebasm.js`      |
 | `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                                   | `import-beebasm.js`      |
 | `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                                    | `import-beebasm.js`      |

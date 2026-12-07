@@ -724,6 +724,13 @@ globals. The repository's `bbc/stipple256.ssd` is what the source builds, and th
 `submission/mona-stipple.ssd`, holds the same MONASTP. `bbc/stipple.ssd`, the larger player the intro was cut down
 from, has no set. The in-memory check runs it on a Master until the picture is done.
 
+## Raster FX
+
+`symbols/configs/raster-fx.json` makes one set, `demo`, from [raster-fx](https://github.com/kieranhj/raster-fx), Kieran
+Connell's raster effects framework, under his MIT licence: one region over MyFX, the whole program. The repository's
+`raster-fx.ssd` is what the source builds. The in-memory check runs it on a Model B to its main loop and a few seconds
+into the effect.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),

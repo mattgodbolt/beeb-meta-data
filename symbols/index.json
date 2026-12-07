@@ -2635,6 +2635,21 @@
       }
     },
     {
+      "url": "sets/raster-fx-demo.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x1d00",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x1900", "bytes": "78a97f8d4efe" },
+            { "at": "0x1a7f", "bytes": "a20d8e00febd8e1a" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/ravenskull-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
