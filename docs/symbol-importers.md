@@ -724,6 +724,13 @@ globals. The repository's `bbc/stipple256.ssd` is what the source builds, and th
 `submission/mona-stipple.ssd`, holds the same MONASTP. `bbc/stipple.ssd`, the larger player the intro was cut down
 from, has no set. The in-memory check runs it on a Master until the picture is done.
 
+## VGM Player
+
+`symbols/configs/vgmplay.json` makes one set, `player`, from [vgmplay](https://github.com/kieranhj/vgmplay), Kieran
+Connell's 2016 VGM player (an exomizer-packed tune played through the SN76489), under his MIT licence: one region over
+MyCode, the whole program. The repository's `vgmplay.ssd` is what `vgmplay.6502` builds. The in-memory check runs it on a
+Model B to its main loop and a few seconds into the tune.
+
 ## Rocket BBC
 
 `symbols/configs/rocket-beeb.json` makes one set, `demo`, from [rocket-beeb](https://github.com/kieranhj/rocket-beeb),
