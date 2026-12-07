@@ -82,6 +82,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **Project Thesius (Saga of a Spy - The Rick Hanson Trilogy, Part 2)**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/project-thesius-disassembly.txt) (level7-educational)
 - **Psycastria**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/psycastria-disassembly.txt) (level7-educational)
 - **Quest**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/quest-disassembly.txt) (level7-educational)
+- **Raster FX**, names from [kieranhj/raster-fx](https://github.com/kieranhj/raster-fx/tree/1782d33afff5c55280f42159b1dc834dbe205e4c) (MIT)
 - **Ravenskull**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/ravenskull-disassembly.txt) (level7-educational)
 - **Repton 2**, names from [gfoot/repton2disassembly](https://github.com/gfoot/repton2disassembly/tree/c5fed3739573c9c3e5c9b61070052c85c2bd3b8f) (Unlicense)
 - **Rick Hanson (Saga of a Spy - The Rick Hanson Trilogy, Part 1)**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/rick-hanson-disassembly.txt) (level7-educational)
