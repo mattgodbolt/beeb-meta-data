@@ -729,7 +729,8 @@ from, has no set. The in-memory check runs it on a Master until the picture is d
 `symbols/configs/vgmplay.json` makes one set, `player`, from [vgmplay](https://github.com/kieranhj/vgmplay), Kieran
 Connell's 2016 VGM player (an exomizer-packed tune played through the SN76489), under his MIT licence: one region over
 MyCode, the whole program. The repository's `vgmplay.ssd` is what `vgmplay.6502` builds. The in-memory check runs it on a
-Model B to its main loop and a few seconds into the tune.
+Model B to its main loop and a few seconds into the tune. The source includes Magnus Lind's Exomizer decruncher, with
+no licence text in the file, so `leaveOut` drops its names (the 33 in the file's decruncher, its zero page and tables).
 
 ## Rocket BBC
 
