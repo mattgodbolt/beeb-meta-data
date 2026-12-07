@@ -3434,6 +3434,22 @@
       }
     },
     {
+      "url": "sets/vgmplay-player.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x32e2",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1923", "bytes": "20481ab00738" },
+            { "at": "0x21a1", "bytes": "a31495f918ff" },
+            { "at": "0x2a42", "bytes": "97bb936af87c" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/vindaloo-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
