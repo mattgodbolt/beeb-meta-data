@@ -1,0 +1,41 @@
+{
+  "id": "voltmace-keypad",
+  "name": "Voltmace Delta 14B KEYPAD",
+  "licence": "MIT",
+  "notice": "The names are from acornaeology's disassembly of the Voltmace Delta 14B driver software, under this licence:\n\nMIT License\n\nCopyright (c) 2026 Acornaeology\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nThe original driver software is (c) 1983 Custom Video Productions; this set holds names from the annotated disassembly only.",
+  "home": "https://github.com/acornaeology/voltmace-delta14b-driver",
+  "source": {
+    "repository": "https://github.com/acornaeology/voltmace-delta14b-driver",
+    "commit": "27f6be7d817f31350561ac9f630b93e3ee4b1770",
+    "assembler": "beebasm",
+    "assemble": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm",
+    "directory": "versions/voltmace-delta-14b-driver-keypad/output",
+    "disc": "disc/voltmace-delta-14b-driver.ssd"
+  },
+  "bytesPerAnchor": 64,
+  "spreadAnchors": 3,
+  "check": "voltmace-keypad-check.js",
+  "sets": [
+    {
+      "id": "keypad",
+      "title": "Voltmace Delta 14B KEYPAD",
+      "regions": [
+        {
+          "name": "driver",
+          "file": "jsbeeb-symbols.out",
+          "from": "&1900",
+          "to": "&1a00",
+          "runsAt": "&0a00",
+          "block": "install_driver"
+        },
+        {
+          "name": "loader",
+          "file": "jsbeeb-symbols.out",
+          "from": "&3900",
+          "to": "fossilised_memory",
+          "overwritten": true
+        }
+      ]
+    }
+  ]
+}

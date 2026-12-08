@@ -127,6 +127,8 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **VGM Player**, names from [kieranhj/vgmplay](https://github.com/kieranhj/vgmplay/tree/0814f0a55be34028cfe1aee127ff011194698fff) (MIT)
 - **VideoNuLA Gallery**, names from [bitshifters/bbc-nula](https://github.com/bitshifters/bbc-nula/tree/881b6b01802fedb154b39db74a8500c8d7b0308f) (MIT)
 - **Vindaloo**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/vindaloo-disassembly.txt) (level7-educational)
+- **Voltmace Delta 14B JOYSTIK**, names from [acornaeology/voltmace-delta14b-driver](https://github.com/acornaeology/voltmace-delta14b-driver) (MIT)
+- **Voltmace Delta 14B KEYPAD**, names from [acornaeology/voltmace-delta14b-driver](https://github.com/acornaeology/voltmace-delta14b-driver) (MIT)
 - **Warlord** (level7-educational)
   - Warlord, names from [level7.org.uk](https://www.level7.org.uk/miscellany/warlord-disassembly.txt)
   - Warlord, overlay 1, names from [level7.org.uk](https://www.level7.org.uk/miscellany/warlord-disassembly.txt)

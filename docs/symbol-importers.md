@@ -794,6 +794,23 @@ The in-memory checks boot the disc, press a key at the title, choose Practice fr
 random keys. Surfing's judges are reached by playing a one-event competition out, and the trophy program by running it
 from the BASIC prompt, since the game only shows it to a winner.
 
+## Voltmace Delta 14B
+
+`symbols/configs/voltmace-keypad.json` and `voltmace-joystik.json` make one set each, `keypad` and `joystik`, from
+[voltmace-delta14b-driver](https://github.com/acornaeology/voltmace-delta14b-driver), acornaeology's disassembly of
+the driver software for Voltmace's Delta 14B handset interface, under its MIT licence. The original software is
+(c) 1983 Custom Video Productions; the sets hold names from the annotated disassembly only. The repository's
+`voltmace-delta-14b-driver.ssd` is the disc the checks boot, with `*RUN KEYPAD` or `*RUN JOYSTIK` typed at the
+prompt.
+
+The disassemblies end with a `save` that names no file, so a region names the importer's default output,
+`jsbeeb-symbols.out`, as its `file`. KEYPAD's loader runs in place at `&3900` and moves the image down: its `driver`
+region is a `copyblock` region, the first page of the file assembled to run at `&0A00`. JOYSTIK has the loader only:
+its two driver variants are stored encoded and BASIC patches the one it picks, so they have no region. Both loaders
+are `overwritten` regions, since the programs wipe them (KEYPAD's soft key 10 zeroes `&C00` to `&3A80`, JOYSTIK's finish
+wipes `&1902` to `&5000`). The in-memory checks stop at
+each loader's entry, and KEYPAD's goes on to its editor with the driver in place.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),
