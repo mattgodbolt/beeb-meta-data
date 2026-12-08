@@ -124,6 +124,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **The Sentinel**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/the-sentinel-disassembly.txt) (level7-educational)
 - **The Way of the Exploding Fist**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/the-way-of-the-exploding-fist-disassembly.txt) (level7-educational)
 - **Twin Kingdom Valley**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/twin-kingdom-valley-disassembly.txt) (level7-educational)
+- **Vertigo**, names from [dr-grim/vertigo](https://github.com/dr-grim/vertigo/tree/f412c49de87255dbdabdb8dde92d76572b7d0d9c) (MIT)
 - **VGM Player**, names from [kieranhj/vgmplay](https://github.com/kieranhj/vgmplay/tree/0814f0a55be34028cfe1aee127ff011194698fff) (MIT)
 - **VideoNuLA Gallery**, names from [bitshifters/bbc-nula](https://github.com/bitshifters/bbc-nula/tree/881b6b01802fedb154b39db74a8500c8d7b0308f) (MIT)
 - **Vindaloo**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/vindaloo-disassembly.txt) (level7-educational)

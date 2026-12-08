@@ -811,6 +811,22 @@ are `overwritten` regions, since the programs wipe them (KEYPAD's soft key 10 ze
 wipes `&1902` to `&5000`). The in-memory checks stop at
 each loader's entry, and KEYPAD's goes on to its editor with the driver in place.
 
+## Vertigo
+
+`symbols/configs/vertigo.json` makes one set, `master`, from [vertigo](https://github.com/dr-grim/vertigo), dr-grim's
+conversion of the source of Vertigo (Superior Software, 1991) to beebasm, under his MIT licence. The README thanks
+Richard Hanson of Superior Interactive for permission to release the source, and the `notice` quotes it with the
+licence. The repository's `vertigo.ssd` is the Master build, the disc the check boots on a Master. The README says its graphics
+show `(C) 1989`, so it is not the final 1991 release, though the source builds a binary match of the executable on the
+backup development disc.
+
+The game's code, saved as `Mcode`, runs at `&0E00`. The Master's shadow screen shares the addresses above `&3000`, so
+the code is two regions, `low` and `high`, cut there, and `high` matches only while shadow RAM isn't paged in over
+`&3000` to `&7FFF` (ACCCON bit X). Its two checkable states are in the check: both regions at the PC in the code that runs with shadow RAM paged out,
+`low` alone in the sprite routines. The data banks are prebuilt binaries in the repository, so they have no
+region. The BBC B disc, the BBC B cassette and the Electron cassette sources share most of this code and have no sets
+yet; a set for each would name only what differs.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),
