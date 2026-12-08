@@ -9,6 +9,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **Arcadians**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/arcadians-disassembly.txt) (level7-educational)
 - **Atic Atac**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/atic-atac-disassembly.txt) (level7-educational)
 - **Bad Apple (MODE 7 video player)**, names from [kieranhj/mode7-video](https://github.com/kieranhj/mode7-video/tree/0d30de85d08f329b0d4cd7f9eac9975e4a23e077) (MIT)
+- **bbc-shadow-ram**, names from [simondotm/bbc-shadow-ram](https://github.com/simondotm/bbc-shadow-ram/tree/20ac410ea28d9ce1c5dca5467356ca9309ac8fa2) (MIT)
 - **Beeb-Step**, names from [bitshifters/beeb-step](https://github.com/bitshifters/beeb-step/tree/3d28c0d4597ddf9fe72087a6c047ac7d5e5646c4) (MIT)
 - **Boffin**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/boffin-disassembly.txt) (level7-educational)
 - **Bogomandel**, names from [davidgiven/bogomandel](https://github.com/davidgiven/bogomandel/tree/cb3e4337e24c01d54f2422496fe7a5a70e5581b0) (BSD-2-Clause)

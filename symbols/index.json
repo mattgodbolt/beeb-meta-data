@@ -496,6 +496,22 @@
       }
     },
     {
+      "url": "sets/bbc-shadow-ram-demo.json",
+      "licence": "MIT",
+      "regions": {
+        "main": {
+          "start": "0x0e00",
+          "end": "0x0ea7",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0e00", "bytes": "78ad00c0a849ff" },
+            { "at": "0x0e61", "bytes": "20000ef00ea200" },
+            { "at": "0x0e70", "bytes": "e8d0f560a916" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/beeb-step-demo.json",
       "licence": "MIT",
       "regions": {
