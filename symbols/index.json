@@ -3737,6 +3737,48 @@
       }
     },
     {
+      "url": "sets/voltmace-joystik-joystik.json",
+      "licence": "MIT",
+      "regions": {
+        "loader": {
+          "start": "0x1900",
+          "end": "0x1a00",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1909", "bytes": "488a489848201d19" },
+            { "at": "0x1958", "bytes": "adabe8c953d001" },
+            { "at": "0x19bf", "bytes": "150d50412e3d" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/voltmace-keypad-keypad.json",
+      "licence": "MIT",
+      "regions": {
+        "driver": {
+          "start": "0x0a00",
+          "end": "0x0b00",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0a4f", "bytes": "acd10ac005f01e" },
+            { "at": "0x0a78", "bytes": "c000d006bdd70a" },
+            { "at": "0x0ac2", "bytes": "a9058dd10a68" }
+          ]
+        },
+        "loader": {
+          "start": "0x3900",
+          "end": "0x3a80",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x3906", "bytes": "488a48984820aa39" },
+            { "at": "0x3981", "bytes": "c84c693960a9c8" },
+            { "at": "0x3a08", "bytes": "0d83fca69a0e" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/warlord-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
