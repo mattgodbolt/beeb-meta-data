@@ -42,12 +42,12 @@
     },
     "loader": {
       "start": "0x3900",
-      "end": "0x3a80",
+      "end": "0x3a08",
       "minAnchors": 3,
       "anchors": [
         { "at": "0x3906", "bytes": "488a48984820aa39" },
-        { "at": "0x3981", "bytes": "c84c693960a9c8" },
-        { "at": "0x3a08", "bytes": "0d83fca69a0e" }
+        { "at": "0x3961", "bytes": "a9168d030c60" },
+        { "at": "0x39d0", "bytes": "a571c90bf004" }
       ],
       "symbols": {
         "loader_preamble": "0x3900",
@@ -75,8 +75,7 @@
         "copy_remainder_byte": "0x39e8",
         "copy_done": "0x39f0",
         "oscli_command": "0x39f1",
-        "autorun_commands": "0x39f4",
-        "fossilised_memory": "0x3a08"
+        "autorun_commands": "0x39f4"
       }
     }
   },
@@ -123,7 +122,6 @@
     "decode_ptr_save": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L401",
     "decode_ptr_save_hi": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L403",
     "emit_key": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L181",
-    "fossilised_memory": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L549",
     "handler_exit": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L203",
     "insert_next_key": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L454",
     "install_driver": "versions/voltmace-delta-14b-driver-keypad/output/voltmace-delta-14b-driver-keypad.asm#L71",

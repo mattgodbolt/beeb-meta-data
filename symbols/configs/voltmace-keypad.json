@@ -32,7 +32,7 @@
           "name": "loader",
           "file": "jsbeeb-symbols.out",
           "from": "&3900",
-          "to": "&3a80",
+          "to": "fossilised_memory",
           "overwritten": true
         }
       ]
