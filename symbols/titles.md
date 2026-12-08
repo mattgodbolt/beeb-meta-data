@@ -107,6 +107,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
 - **Stryker's Run (Standard version)**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/strykers-run-standard-disassembly.txt) (level7-educational)
 - **Super Invaders**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/super-invaders-disassembly.txt) (level7-educational)
 - **Syncron**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/syncron-disassembly.txt) (level7-educational)
+- **TeleTexel**, names from [kieranhj/mode7-sprites](https://github.com/kieranhj/mode7-sprites/tree/ebb7178ed0d985f03563fbe7418c7712a44ff0a8) (MIT)
 - **Teletext Canvas**, names from [kieranhj/teletext-canvas](https://github.com/kieranhj/teletext-canvas/tree/ea647003d9cdd8be081de020874465ed7188bff3) (MIT)
 - **Teletext Slojd**, names from [kieranhj/teletext-slojd](https://github.com/kieranhj/teletext-slojd/tree/b490681c6c88d4fcd64284e271eb0b10169adff9) (MIT)
 - **The Hunt**, names from [level7.org.uk](https://www.level7.org.uk/miscellany/the-hunt-disassembly.txt) (level7-educational)
