@@ -615,6 +615,22 @@
       }
     },
     {
+      "url": "sets/btracker-program.json",
+      "licence": "BSD-2-Clause",
+      "regions": {
+        "main": {
+          "start": "0x1300",
+          "end": "0x2c5c",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x130e", "bytes": "95ffcad0fba910" },
+            { "at": "0x1b89", "bytes": "6038e930903a" },
+            { "at": "0x23ee", "bytes": "a20ba024202d23" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/bug-eyes-ii-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
