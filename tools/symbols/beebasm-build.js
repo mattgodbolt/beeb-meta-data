@@ -152,6 +152,9 @@ export function memoryOperandNames(text) {
 /** A source that assembles `main` and then PRINTs each of `names` as `PREFIX:name:value`. */
 export function wrapperSource(main, names, defines = {}) {
     const quoted = (text) => `"${text.replaceAll('"', '""')}"`;
+    for (const [name, value] of Object.entries(defines))
+        if (!/^[A-Za-z_]\w*$/.test(name) || /[\r\n]/.test(value))
+            throw new Error(`The config's define ${name} isn't a name and a one-line expression`);
     return [
         ...Object.entries(defines).map(([name, value]) => `${name} = ${value}`),
         `INCLUDE ${quoted(main)}`,
@@ -208,8 +211,8 @@ function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines) {
             continue;
         }
         const line = undefinedAt(output, wrapper);
-        // The wrapper's first line is its INCLUDE, so its PRINTs start at line 2.
-        const name = line === null ? undefined : kept[line - 2];
+        // The wrapper's defines come first, then its INCLUDE, then its PRINTs.
+        const name = line === null ? undefined : kept[line - 2 - Object.keys(defines ?? {}).length];
         if (name === undefined) {
             const errors = output.split("\n").filter((text) => /error/i.test(text));
             throw new Error(`beebasm failed on ${main}: ${errors.join("\n") || output.trim()}`);
@@ -267,7 +270,12 @@ export function assemble(config, workDir, buildDir, beebasm) {
     mkdirSync(buildDir, { recursive: true });
     const { defines } = config.source;
     const first = runWrapped(beebasm, workDir, runDir, buildDir, main, [], defines);
-    const sources = new Set([...first.stderr.matchAll(Including)].map(([, file]) => path.resolve(runDir, file)));
+    const wrapperFile = path.resolve(buildDir, Wrapper);
+    const sources = new Set(
+        [...first.stderr.matchAll(Including)]
+            .map(([, file]) => path.resolve(runDir, file))
+            .filter((file) => file !== wrapperFile),
+    );
     const texts = [...sources].map((file) => readFileSync(file, "latin1"));
     const definitions = new Map();
     const exported = new Set();

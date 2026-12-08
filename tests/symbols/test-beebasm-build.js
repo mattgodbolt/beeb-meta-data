@@ -137,6 +137,15 @@ describe("a beebasm build", () => {
         expect(existsSync(path.join(dir, "build", "marked"))).toBe(false);
     });
 
+    it("still drops a nested name when the config has defines, which shift the wrapper's PRINTs down", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "ptr = &70\n{\nscoped = 1\n}\n.start LDA ptr\n");
+        const config = { source: { assemble: "src/main.asm", defines: { MUSIC: "1", SKY: "4" } } };
+        const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
+        expect(made.names).toEqual(["ptr"]);
+    });
+
     it("keeps the place beebasm assembles of a name an IF and its ELSE define, one place for a line that defines it twice, leaving the work copy unmarked", () => {
         const work = path.join(dir, "work");
         mkdirSync(path.join(work, "src"), { recursive: true });
@@ -292,6 +301,11 @@ describe("wrapperSource", () => {
             `PRINT "${PrintPrefix}:count:", count`,
             "",
         ]);
+    });
+
+    it("refuses a define that isn't a name and a one-line expression", () => {
+        expect(() => wrapperSource("main.asm", [], { "A B": "1" })).toThrow(/define A B/);
+        expect(() => wrapperSource("main.asm", [], { A: "1\nB = 2" })).toThrow(/define A/);
     });
 
     it("assigns the config's defines first, as beebasm's -D would", () => {
