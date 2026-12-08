@@ -808,6 +808,17 @@ M7VPLAY, which runs where it loads. The repository's discs are put together by a
 encoded video, so the config boots `badappl/disks/badappl_disk1.ssd`, whose M7VPLAY is what the source builds. The
 video has no region. The in-memory check plays the first part of it.
 
+## HackROM
+
+`symbols/configs/hackrom.json` makes one set, `1.19`, from [tom-seddon/hackrom](https://github.com/tom-seddon/hackrom),
+Tom Seddon's updated source of James Bonfield and Stephen Youell's 1993 utility ROM, assembled by 64tass at the commit
+that added the 1.19 release (`2d01800`), with that release's own flags, including `-DVERSION="1.19"`, so the build is
+byte for byte the repository's `releases/1.19/hackrom.rom`; the repository's HEAD isn't, since its source has moved on
+(and its Makefile otherwise stamps the build date into the ROM). The ROM is pinned by URL, in three regions cut at `&9000`
+and `&B000`. The licence is the authors' own notice from the README, quoted in the set: copy and distribute with the
+notice intact and without charge, and modify with the changes documented. The in-memory check runs it in sideways RAM on
+a B with DFS, and stops in its service entry during `*HELP`.
+
 ## Dunjunz
 
 `symbols/configs/dunjunz.json` makes two sets from [acornaeology's Dunjunz](https://github.com/acornaeology/dunjunz)
