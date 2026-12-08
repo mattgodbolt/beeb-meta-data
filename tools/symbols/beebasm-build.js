@@ -150,9 +150,10 @@ export function memoryOperandNames(text) {
 }
 
 /** A source that assembles `main` and then PRINTs each of `names` as `PREFIX:name:value`. */
-export function wrapperSource(main, names) {
+export function wrapperSource(main, names, defines = {}) {
     const quoted = (text) => `"${text.replaceAll('"', '""')}"`;
     return [
+        ...Object.entries(defines).map(([name, value]) => `${name} = ${value}`),
         `INCLUDE ${quoted(main)}`,
         ...names.map((name) => `PRINT ${quoted(`${PrintPrefix}:${name}:`)}, ${name}`),
         "",
@@ -176,12 +177,12 @@ function undefinedAt(output, wrapper) {
  * would hold it.
  * @returns {{stdout: string, stderr: string, names: string[]}}
  */
-function runWrapped(beebasm, workDir, runDir, buildDir, main, names) {
+function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines) {
     const wrapper = path.join(buildDir, Wrapper);
     const labels = path.join(buildDir, LabelsFile);
     let kept = [...names];
     for (;;) {
-        writeFileSync(wrapper, wrapperSource(main, kept));
+        writeFileSync(wrapper, wrapperSource(main, kept, defines));
         const { stdout, stderr, status, error } = spawnSync(beebasm, ["-i", wrapper, "-v", "-dd", "-labels", labels], {
             cwd: runDir,
             encoding: "latin1",
@@ -222,7 +223,7 @@ function runWrapped(beebasm, workDir, runDir, buildDir, main, names) {
  * its ELSE both define keeps the place of the branch taken: a run of the source in a copy of `workDir` with a
  * PRINT on each of those lines (markedSource).
  */
-function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main) {
+function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines) {
     const ambiguous = [...definitions].filter(([, places]) => places.length > 1);
     if (!ambiguous.length) return;
     const linesByFile = new Map();
@@ -241,7 +242,7 @@ function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main
     const marked = (inWork) => path.join(markedDir, path.relative(workDir, inWork));
     const markedBuild = path.join(buildDir, MarkedBuild);
     mkdirSync(markedBuild, { recursive: true });
-    const { stdout } = runWrapped(beebasm, markedDir, marked(runDir), markedBuild, marked(main), []);
+    const { stdout } = runWrapped(beebasm, markedDir, marked(runDir), markedBuild, marked(main), [], defines);
     const assembled = new Set([...stdout.matchAll(AssembledPlace)].map(([, place]) => place));
     for (const [name, places] of ambiguous) {
         const kept = places.filter((place) => assembled.has(place));
@@ -264,7 +265,8 @@ export function assemble(config, workDir, buildDir, beebasm) {
     const runDir = path.join(workDir, config.source.directory ?? ".");
     const main = path.join(workDir, config.source.assemble);
     mkdirSync(buildDir, { recursive: true });
-    const first = runWrapped(beebasm, workDir, runDir, buildDir, main, []);
+    const { defines } = config.source;
+    const first = runWrapped(beebasm, workDir, runDir, buildDir, main, [], defines);
     const sources = new Set([...first.stderr.matchAll(Including)].map(([, file]) => path.resolve(runDir, file)));
     const texts = [...sources].map((file) => readFileSync(file, "latin1"));
     const definitions = new Map();
@@ -285,13 +287,13 @@ export function assemble(config, workDir, buildDir, beebasm) {
         }
     });
     const names = [...new Set(texts.flatMap(assignedNames))];
-    const { stdout, names: kept } = runWrapped(beebasm, workDir, runDir, buildDir, main, names);
+    const { stdout, names: kept } = runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines);
     const saved = new Map();
     for (const [, file] of stdout.matchAll(SavingFile)) {
         if (saved.has(file)) throw new Error(`${config.source.assemble} saves ${file} twice`);
         saved.set(file, readFileSync(path.resolve(runDir, file)));
     }
-    narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main);
+    narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines);
     return {
         listing: stdout,
         dump: readFileSync(path.join(buildDir, LabelsFile), "latin1"),

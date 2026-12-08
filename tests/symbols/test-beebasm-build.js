@@ -293,4 +293,13 @@ describe("wrapperSource", () => {
             "",
         ]);
     });
+
+    it("assigns the config's defines first, as beebasm's -D would", () => {
+        expect(wrapperSource("main.asm", [], { MUSIC: "1", SKY: "4" }).split("\n")).toEqual([
+            "MUSIC = 1",
+            "SKY = 4",
+            'INCLUDE "main.asm"',
+            "",
+        ]);
+    });
 });
