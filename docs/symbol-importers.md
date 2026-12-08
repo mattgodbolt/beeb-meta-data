@@ -824,6 +824,13 @@ Two regions: `main`, the `mandel` file, and `setscrn`, the screen setup program,
 loads over it at `&2000`. The in-memory check stops in the setup program, in the instructions screen, at `mandel`'s
 entry and while it renders.
 
+## Shadow RAM demo
+
+`symbols/configs/bbc-shadow-ram.json` makes one set, `demo`, from [bbc-shadow-ram](https://github.com/simondotm/bbc-shadow-ram),
+Simon Morris's Master 128 double-buffering prototype, under his MIT licence: one region over `Main`, the whole program,
+which runs at `&0E00` and so isn't touched by the shadow paging it demonstrates. The repository's `shadow.ssd` is what
+`shadow.asm` builds. The in-memory check runs `*RUN Main` on a Master and presses a few keys.
+
 ## b-tracker
 
 `symbols/configs/btracker.json` makes one set, `program`, from [btracker](https://github.com/davidgiven/btracker),
