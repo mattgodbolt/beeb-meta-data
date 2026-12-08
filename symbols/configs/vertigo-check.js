@@ -1,7 +1,7 @@
 /**
  * Vertigo's moments for tools/symbols/check-memory.js on the Master disc, in its demo: the PC at routines the demo runs
- * often. The code above &3000 shares addresses with the shadow screen, so it matches only while that isn't paged over
- * it (not in the sprite routines).
+ * often. The code above &3000 shares addresses with the shadow screen, so it matches only while shadow RAM isn't
+ * paged in over it (ACCCON bit X, which the sprite routines set).
  */
 
 import { runSeconds } from "../../tools/symbols/check-memory.js";
