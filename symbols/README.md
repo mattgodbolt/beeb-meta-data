@@ -46,6 +46,7 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `voltmace-keypad.json`                        | [Voltmace Delta 14B's KEYPAD source](https://github.com/acornaeology/voltmace-delta14b-driver)    | `import-beebasm.js`      |
 | `voltmace-joystik.json`                       | [Voltmace Delta 14B's JOYSTIK source](https://github.com/acornaeology/voltmace-delta14b-driver)   | `import-beebasm.js`      |
 | `bogomandel.json`                             | [Bogomandel's source](https://github.com/davidgiven/bogomandel)                                   | `import-beebasm.js`      |
+| `btracker.json`                               | [b-tracker's source](https://github.com/davidgiven/btracker)                                      | `import-beebasm.js`      |
 | `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                                   | `import-beebasm.js`      |
 | `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                                   | `import-beebasm.js`      |
 | `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                                    | `import-beebasm.js`      |
