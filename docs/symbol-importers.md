@@ -406,6 +406,12 @@ address no other matching set names, and a ROM's set matches whenever the ROM is
 runs. A filing system's ROM stays paged in while a game runs from disc, so its globals would land on the game's memory;
 such a ROM's set has none until the client can scope them (jsbeeb#1252).
 
+The Master Compact's PMFS 136 (`pmfs.json`) is the pointer and mouse driver from the Welcome disc, an 8 KB sideways ROM
+that is only code up to about `&8C00`, so it has one region, `&8000-&9000`, and no globals. Its in-memory check runs it
+in sideways RAM on a Master (jsbeeb has no Compact) and stops where it decodes a `*MOUSE`, since a plain `*HELP` never
+reaches it. Its names are Robert Smallshire's own reverse engineering, under the repository's MIT licence; its
+references to Tom Seddon's Master MOS disassembly are for the OS calls it relies on.
+
 acornaeology's other disassemblies have no sets. ADFS 1.30 (jsbeeb's `b1770/zADFS.ROM`) took its first names from
 Dominic Beesley's ADFS-multi-target, converted by a script in the repository, and its workspace names from that
 reassembly's `workspace.inc`; neither that nor Hoglet's ADFS130 has a licence, and which names acornaeology chose

@@ -21,6 +21,7 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `copro-os-*.json`                             | [Tom Seddon's second processor OS](https://github.com/tom-seddon/acorn_6502_copro_os_disassembly) | `import-tass.js`         |
 | `bbc-basic-2.json`                            | [acornaeology's BBC BASIC II](https://github.com/acornaeology/bbc-basic)                          | `import-acornaeology.js` |
 | `nfs-*.json`, `anfs-*.json`                   | [acornaeology's NFS and ANFS](https://github.com/acornaeology/acorn-nfs)                          | `import-acornaeology.js` |
+| `pmfs-136.json`                               | [acornaeology's Compact mouse driver](https://github.com/acornaeology/acorn-compact-mouse-driver) | `import-acornaeology.js` |
 | `pipeline-*.json`                             | [PIPELINE's source](https://github.com/mattgodbolt/pipeline-disasm)                               | `import-baron.js`        |
 | `scorched-earth-game.json`                    | [Scorched Earth's source](https://github.com/mattgodbolt/beeb-scorched-earth)                     | `import-baron.js`        |
 | `nevryon-game.json`                           | [Nevryon's disassembly](https://github.com/waitingforvsync/nevryon)                               | `import-beebasm.js`      |
