@@ -824,6 +824,15 @@ Two regions: `main`, the `mandel` file, and `setscrn`, the screen setup program,
 loads over it at `&2000`. The in-memory check stops in the setup program, in the instructions screen, at `mandel`'s
 entry and while it renders.
 
+## b-tracker
+
+`symbols/configs/btracker.json` makes one set, `program`, from [btracker](https://github.com/davidgiven/btracker),
+David Given's chiptune tracker for the BBC Micro (SN76489), under its two-clause BSD licence (COPYING). One region over
+`btrack`, the program. The source's macros are named like mnemonics (`macro incw`), so the config sets
+`allowMnemonicMacros`, as the Makefile's `-w` does. The four names in `player_routine`'s inner scope (`loop`, `next`,
+`drum`, `exit`) are `leaveOut`, since beebasm's dump gives `player_routine.exit` twice and the importer can't place
+them. `btracker.ssd` is the disc the check boots, to the editor and through its three screens.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),

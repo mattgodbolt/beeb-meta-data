@@ -1,0 +1,31 @@
+{
+  "id": "btracker",
+  "name": "b-tracker",
+  "licence": "BSD-2-Clause",
+  "notice": "The names are b-tracker's, under this licence:\n\nCopyright (c) 2018 David Given\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice,\n   this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n   \nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\nARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\nLIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\nCONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\nSUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\nINTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\nCONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\nARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\nPOSSIBILITY OF SUCH DAMAGE.\n\nThe repository's COPYING is the licence above (two-clause BSD, copyright David Given).",
+  "source": {
+    "repository": "https://github.com/davidgiven/btracker",
+    "commit": "bd8e17dd22e106abf463baad57f3c98e0bdab5b5",
+    "assembler": "beebasm",
+    "assemble": "src/main.asm",
+    "disc": "btracker.ssd",
+    "directory": ".",
+    "allowMnemonicMacros": true
+  },
+  "bytesPerAnchor": 64,
+  "spreadAnchors": 3,
+  "check": "btracker-check.js",
+  "sets": [
+    {
+      "id": "program",
+      "title": "b-tracker",
+      "regions": [
+        {
+          "name": "main",
+          "file": "btrack"
+        }
+      ]
+    }
+  ],
+  "leaveOut": ["^player_routine\\.(drum|exit|loop|next)$"]
+}
