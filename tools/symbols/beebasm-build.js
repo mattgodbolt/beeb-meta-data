@@ -25,6 +25,7 @@ export const Beebasm = "beebasm";
 const ListingBytesMost = 1 << 30;
 const MinimumVersion = [1, 11];
 const Wrapper = "jsbeeb-symbols.asm";
+const DefaultOutputFile = "jsbeeb-symbols.out";
 const LabelsFile = "labels.txt";
 const MarkedCopy = "marked";
 const MarkedBuild = "marked-build";
@@ -183,14 +184,19 @@ function undefinedAt(output, wrapper) {
 function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {}) {
     const wrapper = path.join(buildDir, Wrapper);
     const labels = path.join(buildDir, LabelsFile);
+    const defaultOutput = path.join(buildDir, DefaultOutputFile);
     let kept = [...names];
     for (;;) {
         writeFileSync(wrapper, wrapperSource(main, kept, defines));
-        const { stdout, stderr, status, error } = spawnSync(beebasm, ["-i", wrapper, "-v", "-dd", "-labels", labels], {
-            cwd: runDir,
-            encoding: "latin1",
-            maxBuffer: ListingBytesMost,
-        });
+        const { stdout, stderr, status, error } = spawnSync(
+            beebasm,
+            ["-i", wrapper, "-v", "-dd", "-labels", labels, "-o", defaultOutput],
+            {
+                cwd: runDir,
+                encoding: "latin1",
+                maxBuffer: ListingBytesMost,
+            },
+        );
         if (error) throw new Error(`Couldn't run ${beebasm}`, { cause: error });
         if (status === 0) return { stdout, stderr, names: kept };
         const output = `${stdout}\n${stderr}`;
