@@ -38,8 +38,8 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `california-games-main.json`                  | [California Games' Half Pipe](https://github.com/huppy/California-Games-for-BBC-Micro)            | `import-beebasm.js`      |
 | `california-games-footbag.json`               | [California Games' Foot Bag](https://github.com/huppy/California-Games-for-BBC-Micro)             | `import-beebasm.js`      |
 | `california-games-surfing.json`               | [California Games' Surfing](https://github.com/huppy/California-Games-for-BBC-Micro)              | `import-beebasm.js`      |
-| `california-games-surfing-judges.json`        | [California Games' Surfing's judges](https://github.com/huppy/California-Games-for-BBC-Micro)     | `import-beebasm.js`      |
-| `california-games-trophy.json`                | [California Games' the trophy ceremony](https://github.com/huppy/California-Games-for-BBC-Micro)  | `import-beebasm.js`      |
+| `california-games-surfing-judges.json`        | [California Games' Surfing judges](https://github.com/huppy/California-Games-for-BBC-Micro)       | `import-beebasm.js`      |
+| `california-games-trophy.json`                | [California Games' trophy ceremony](https://github.com/huppy/California-Games-for-BBC-Micro)      | `import-beebasm.js`      |
 | `california-games-flydisk.json`               | [California Games' Flying Disk](https://github.com/huppy/California-Games-for-BBC-Micro)          | `import-beebasm.js`      |
 | `california-games-bmx.json`                   | [California Games' BMX](https://github.com/huppy/California-Games-for-BBC-Micro)                  | `import-beebasm.js`      |
 | `california-games-skating.json`               | [California Games' Roller Skating](https://github.com/huppy/California-Games-for-BBC-Micro)       | `import-beebasm.js`      |
