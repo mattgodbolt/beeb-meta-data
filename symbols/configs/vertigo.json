@@ -1,0 +1,35 @@
+{
+  "id": "vertigo",
+  "name": "Vertigo",
+  "licence": "MIT",
+  "notice": "The names are from the source of Vertigo for the BBC Micro (Superior Software, 1991), as converted and released by dr-grim under this licence:\n\nMIT License\n\nCopyright (c) 2022 dr-grim\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nThe repository's README says: \"Full sources for BBC Micro/Electron game \\\"Vertigo\\\" from 1991, as published by Superior Software. Thanks to Richard Hanson at Superior Interactive for permission to release the source code.\"",
+  "source": {
+    "repository": "https://github.com/dr-grim/vertigo",
+    "commit": "f412c49de87255dbdabdb8dde92d76572b7d0d9c",
+    "assembler": "beebasm",
+    "assemble": "src/main.6502",
+    "directory": "src",
+    "disc": "vertigo.ssd"
+  },
+  "bytesPerAnchor": 64,
+  "spreadAnchors": 3,
+  "check": "vertigo-check.js",
+  "sets": [
+    {
+      "id": "master",
+      "title": "Vertigo (Master)",
+      "regions": [
+        {
+          "name": "low",
+          "file": "Mcode",
+          "to": "&3000"
+        },
+        {
+          "name": "high",
+          "file": "Mcode",
+          "from": "&3000"
+        }
+      ]
+    }
+  ]
+}
