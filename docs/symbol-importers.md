@@ -273,8 +273,8 @@ A beebasm title's config differs from a baron title's in a few ways.
   store in the set's regions, is an error.
 - A `SAVE` with no filename saves as `jsbeeb-symbols.out`, the default output file the importer gives beebasm (in the
   copy of the checkout it runs in), so a region names it as its `file`.
-- `source.allowMnemonicMacros: true` runs beebasm with `-w`, for a source whose macros are named like mnemonics (`macro blt`),
-  as its Makefile does.
+- `source.allowMnemonicMacros: true` runs beebasm with `-w`, for a source whose macros are named like mnemonics
+  (`macro incw`), as its Makefile does.
 - `source.defines` is a map from a name to a beebasm expression (`"MUSIC": "1"`), assigned in the wrapper before the
   source is INCLUDEd, which is what `-D name=value` does; a title whose Makefile assembles each program with its own
   flags gets a config per program. There's no `stripScope`, `tableSizes`, `globalsSections` or `leftToSystemSets` yet,

@@ -37,7 +37,7 @@ if grep -qi '^save [^"]' src/main.asm; then
     printf "Saving file '%s'\\n" "$8"
 fi
 case " $* " in *" -w "*) ;; *)
-    if grep -qi '^macro blt' src/main.asm; then
+    if grep -qi '^macro incw' src/main.asm; then
         echo "src/main.asm:1: error: Macro name cannot start with an assembler mnemonic.  Use the -w command-line option to allow this." >&2; exit 1
     fi ;;
 esac
@@ -161,7 +161,7 @@ describe("a beebasm build", () => {
     it("passes -w to beebasm for a source whose macros are named like mnemonics", () => {
         const work = path.join(dir, "work");
         mkdirSync(path.join(work, "src"), { recursive: true });
-        writeFileSync(path.join(work, "src", "main.asm"), "macro blt\nendmacro\nptr = &70\n");
+        writeFileSync(path.join(work, "src", "main.asm"), "macro incw\nendmacro\nptr = &70\n");
         const build = (source) => () =>
             assemble(
                 { source: { assemble: "src/main.asm", ...source } },
