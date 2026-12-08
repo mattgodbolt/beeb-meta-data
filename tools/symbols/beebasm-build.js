@@ -184,13 +184,12 @@ function undefinedAt(output, wrapper) {
 function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {}) {
     const wrapper = path.join(buildDir, Wrapper);
     const labels = path.join(buildDir, LabelsFile);
-    const defaultOutput = path.join(buildDir, DefaultOutputFile);
     let kept = [...names];
     for (;;) {
         writeFileSync(wrapper, wrapperSource(main, kept, defines));
         const { stdout, stderr, status, error } = spawnSync(
             beebasm,
-            ["-i", wrapper, "-v", "-dd", "-labels", labels, "-o", defaultOutput],
+            ["-i", wrapper, "-v", "-dd", "-labels", labels, "-o", DefaultOutputFile],
             {
                 cwd: runDir,
                 encoding: "latin1",
