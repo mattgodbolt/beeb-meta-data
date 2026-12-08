@@ -409,7 +409,7 @@ such a ROM's set has none until the client can scope them (jsbeeb#1252).
 The Master Compact's PMFS 136 (`pmfs.json`) is the pointer and mouse driver from the Welcome disc, an 8 KB sideways ROM
 that is only code up to about `&8C00`, so it has one region, `&8000-&9000`, and no globals. Its in-memory check runs it
 in sideways RAM on a Master (jsbeeb has no Compact) and stops where it decodes a `*MOUSE`, since a plain `*HELP` never
-reaches it. Its names are Robert Smallshire's own reverse engineering, under the repository's MIT licence; its
+reaches it. Its names are acornaeology's own reverse engineering, under the repository's MIT licence (copyright Acornaeology); its
 references to Tom Seddon's Master MOS disassembly are for the OS calls it relies on.
 
 acornaeology's other disassemblies have no sets. ADFS 1.30 (jsbeeb's `b1770/zADFS.ROM`) took its first names from
