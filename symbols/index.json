@@ -533,6 +533,32 @@
       }
     },
     {
+      "url": "sets/bogomandel-program.json",
+      "licence": "BSD-2-Clause",
+      "regions": {
+        "main": {
+          "start": "0x2000",
+          "end": "0x2721",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x204e", "bytes": "788d30fe85f4" },
+            { "at": "0x2327", "bytes": "e67aa57a6ab008" },
+            { "at": "0x24c9", "bytes": "a9698dd924a97d" }
+          ]
+        },
+        "setscrn": {
+          "start": "0x2000",
+          "end": "0x242e",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x2072", "bytes": "8a4ab1819004" },
+            { "at": "0x2170", "bytes": "aaca8e8c8600" },
+            { "at": "0x2303", "bytes": "84a44455aa00" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/bonecruncher-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
