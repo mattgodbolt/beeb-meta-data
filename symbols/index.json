@@ -3206,6 +3206,32 @@
       }
     },
     {
+      "url": "sets/teletexel-visualiser.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x292a",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1983", "bytes": "c59af0fc20571f" },
+            { "at": "0x1e99", "bytes": "a2008ed61ea000" },
+            { "at": "0x2469", "bytes": "60a204bd487f" }
+          ]
+        },
+        "tables": {
+          "start": "0x2a00",
+          "end": "0x4a42",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x2ec1", "bytes": "28252c2c2f20" },
+            { "at": "0x3d5a", "bytes": "00010f1f1800" },
+            { "at": "0x4610", "bytes": "607c64202a7f" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/teletext-canvas-viewer.json",
       "licence": "MIT",
       "regions": {
