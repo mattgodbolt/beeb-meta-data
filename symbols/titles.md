@@ -154,7 +154,7 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
   - Acorn ANFS 4.26, names from [acornaeology.uk](https://acornaeology.uk/acorn-nfs/4.26.html)
 - **Acornsoft LISP 4.06**, names from [TobyLobster/lisp](https://github.com/TobyLobster/lisp) (MIT)
 - **BBC BASIC II**, names from [acornaeology.uk](https://acornaeology.uk/bbc-basic/2.html) (MIT)
-- **HackROM**, names from [tom-seddon/hackrom](https://github.com/tom-seddon/hackrom/blob/master/src/hackrom.s65) (hackrom-1993)
+- **HackROM**, names from [tom-seddon/hackrom](https://github.com/tom-seddon/hackrom/blob/2d01800ad0f5fc91b540ef42bd90ec2bd296778e/src/hackrom.s65) (hackrom-1993)
 - **VDFS**, names from [mattgodbolt/jsbeeb](https://github.com/mattgodbolt/jsbeeb/tree/8421cc982fa922d2b8e8ec561c8cb292c2d4d119) (CC0-1.0)
 - **XMOS**, names from [mattgodbolt/xmos](https://github.com/mattgodbolt/xmos) (MIT)
 - **XMOS (1992)**, names from [mattgodbolt/xmos](https://github.com/mattgodbolt/xmos) (MIT)

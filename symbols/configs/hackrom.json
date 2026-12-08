@@ -23,7 +23,7 @@
         "url": "https://raw.githubusercontent.com/tom-seddon/hackrom/2d01800ad0f5fc91b540ef42bd90ec2bd296778e/releases/1.19/hackrom.rom",
         "key": "025fccbd8c330a1a4b6170e7b96f16e6"
       },
-      "home": "https://github.com/tom-seddon/hackrom/blob/master/src/hackrom.s65",
+      "home": "https://github.com/tom-seddon/hackrom/blob/2d01800ad0f5fc91b540ef42bd90ec2bd296778e/src/hackrom.s65",
       "regions": [
         {
           "name": "low",
