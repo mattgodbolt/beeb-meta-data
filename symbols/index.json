@@ -2595,6 +2595,21 @@
       }
     },
     {
+      "url": "sets/pmfs-136.json",
+      "licence": "MIT",
+      "regions": {
+        "rom": {
+          "start": "0x8000",
+          "end": "0x9000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x8003", "bytes": "4c1e80821101" },
+            { "at": "0x880d", "bytes": "ad60fee000f004" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/project-thesius-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
