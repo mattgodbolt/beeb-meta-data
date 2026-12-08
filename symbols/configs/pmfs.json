@@ -1,0 +1,33 @@
+{
+  "name": "Acorn Master Compact PMFS",
+  "importer": "acornaeology",
+  "licence": "MIT",
+  "source": {
+    "repository": "https://github.com/acornaeology/acorn-compact-mouse-driver",
+    "commit": "0e35e14cc012b7dbab397d8351dd2cd5abaf8d2d",
+    "licenceFile": "LICENSE"
+  },
+  "globals": [],
+  "bytesPerAnchor": 2048,
+  "spreadAnchors": 4,
+  "check": "pmfs-check.js",
+  "sets": [
+    {
+      "id": "pmfs-136",
+      "title": "Acorn Master Compact PMFS 136",
+      "disassembly": "versions/pmfs-136/output/pmfs-136.json",
+      "home": "https://acornaeology.uk/acorn-compact-mouse-driver/136.html",
+      "rom": {
+        "url": "https://raw.githubusercontent.com/acornaeology/acorn-compact-mouse-driver/0e35e14cc012b7dbab397d8351dd2cd5abaf8d2d/versions/pmfs-136/rom/pmfs-136.rom",
+        "key": "68bec3b3effa3d8180791e278279556e"
+      },
+      "regions": [
+        {
+          "name": "rom",
+          "start": "0x8000",
+          "end": "0x9000"
+        }
+      ]
+    }
+  ]
+}
