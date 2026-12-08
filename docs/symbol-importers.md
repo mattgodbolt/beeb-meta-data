@@ -840,7 +840,12 @@ their names are wrong at those bytes. `Coder`, the loaders, `Editor` and `Defaul
 `Dunjunz4` is the disc's `core` with other level loading code, and its `DUNK` the images; its `Dunjunz3` and `Dunjunz5`
 are the Model B game's `heroes` and `upper` byte for byte. The check boots Stairway to Hell's tape to the hero menu,
 which takes over twelve minutes of emulated time and a few minutes to run. Ole's crack of the cassette and the
-sideways RAM hack have no sets yet.
+sideways RAM hack have no sets of their own, and need none: their game is the cassette's code at the same addresses
+once it is running (the crack's `DUNJ4` stores it `&2000` higher and copies it down; the two differ from each other in
+287 of 15744 bytes, in the level loading and a few leftovers). Run on the hack's disc, in jsbeeb with the check's
+machinery, the disc's `upper` and `heroes` and the cassette's `core` and `images` all match at the hero menu and in the
+first level, so every name is already there; a set of the hack's own over `load_level`, the one routine that differs
+in substance, only overlaps the cassette's `core` and names the same address the same way.
 
 ## The second processor OS
 
