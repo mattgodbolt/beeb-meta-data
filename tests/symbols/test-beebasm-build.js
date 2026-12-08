@@ -36,6 +36,11 @@ if grep -qi '^save [^"]' src/main.asm; then
     printf 'XYZ' > "$8"
     printf "Saving file '%s'\\n" "$8"
 fi
+case " $* " in *" -w "*) ;; *)
+    if grep -qi '^macro blt' src/main.asm; then
+        echo "src/main.asm:1: error: Macro name cannot start with an assembler mnemonic.  Use the -w command-line option to allow this." >&2; exit 1
+    fi ;;
+esac
 line=$(grep -n ', scoped$' "$wrapper" | cut -d: -f1)
 if [ -n "$line" ]; then echo "$wrapper:$line: error: Symbol not defined."; exit 1; fi
 if [ ! -f gen/MAP ]; then
@@ -151,6 +156,21 @@ describe("a beebasm build", () => {
         const config = { source: { assemble: "src/main.asm", defines: { MUSIC: "1", SKY: "4" } } };
         const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
         expect(made.names).toEqual(["ptr"]);
+    });
+
+    it("passes -w to beebasm for a source whose macros are named like mnemonics", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "macro blt\nendmacro\nptr = &70\n");
+        const build = (source) => () =>
+            assemble(
+                { source: { assemble: "src/main.asm", ...source } },
+                work,
+                path.join(dir, "build"),
+                stub("beebasm", StubBeebasm),
+            );
+        expect(build({})).toThrow("Macro name cannot start with an assembler mnemonic");
+        expect(build({ allowMnemonicMacros: true })().names).toEqual(["ptr"]);
     });
 
     it("gives beebasm a default output file, for a source that saves with no filename", () => {
