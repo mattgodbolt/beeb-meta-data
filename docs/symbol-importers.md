@@ -811,6 +811,17 @@ are `overwritten` regions, since the programs wipe them (KEYPAD's soft key 10 ze
 wipes `&1902` to `&5000`). The in-memory checks stop at
 each loader's entry, and KEYPAD's goes on to its editor with the driver in place.
 
+## Bogomandel
+
+`symbols/configs/bogomandel.json` makes one set, `program`, from [bogomandel](https://github.com/davidgiven/bogomandel),
+David Given's Mandelbrot and Julia explorer for the Master 128, under its two-clause BSD licence (COPYING and the
+README). The README credits Andrew Jenner (reenigne) with the Mandelbrot kernel and Ben Harris with extending it.
+`mandel.ssd` is the disc the check boots; it differs from a fresh build only in catalogue bytes.
+
+Two regions: `main`, the `mandel` file, and `setscrn`, the screen setup program, an `overwritten` region since `mandel`
+loads over it at `&2000`. The in-memory check stops in the setup program, in the instructions screen, at `mandel`'s
+entry and while it renders.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),
