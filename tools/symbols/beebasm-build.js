@@ -181,7 +181,7 @@ function undefinedAt(output, wrapper) {
  * would hold it.
  * @returns {{stdout: string, stderr: string, names: string[]}}
  */
-function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {}) {
+function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {}, extraArguments = []) {
     const wrapper = path.join(buildDir, Wrapper);
     const labels = path.join(buildDir, LabelsFile);
     let kept = [...names];
@@ -189,7 +189,7 @@ function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {
         writeFileSync(wrapper, wrapperSource(main, kept, defines));
         const { stdout, stderr, status, error } = spawnSync(
             beebasm,
-            ["-i", wrapper, "-v", "-dd", "-labels", labels, "-o", DefaultOutputFile],
+            ["-i", wrapper, "-v", "-dd", "-labels", labels, "-o", DefaultOutputFile, ...extraArguments],
             {
                 cwd: runDir,
                 encoding: "latin1",
@@ -231,7 +231,7 @@ function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {
  * its ELSE both define keeps the place of the branch taken: a run of the source in a copy of `workDir` with a
  * PRINT on each of those lines (markedSource).
  */
-function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines) {
+function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines, extraArguments) {
     const ambiguous = [...definitions].filter(([, places]) => places.length > 1);
     if (!ambiguous.length) return;
     const linesByFile = new Map();
@@ -250,7 +250,16 @@ function narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main
     const marked = (inWork) => path.join(markedDir, path.relative(workDir, inWork));
     const markedBuild = path.join(buildDir, MarkedBuild);
     mkdirSync(markedBuild, { recursive: true });
-    const { stdout } = runWrapped(beebasm, markedDir, marked(runDir), markedBuild, marked(main), [], defines);
+    const { stdout } = runWrapped(
+        beebasm,
+        markedDir,
+        marked(runDir),
+        markedBuild,
+        marked(main),
+        [],
+        defines,
+        extraArguments,
+    );
     const assembled = new Set([...stdout.matchAll(AssembledPlace)].map(([, place]) => place));
     for (const [name, places] of ambiguous) {
         const kept = places.filter((place) => assembled.has(place));
@@ -273,8 +282,9 @@ export function assemble(config, workDir, buildDir, beebasm) {
     const runDir = path.join(workDir, config.source.directory ?? ".");
     const main = path.join(workDir, config.source.assemble);
     mkdirSync(buildDir, { recursive: true });
-    const { defines } = config.source;
-    const first = runWrapped(beebasm, workDir, runDir, buildDir, main, [], defines);
+    const { defines, allowMnemonicMacros } = config.source;
+    const extraArguments = allowMnemonicMacros ? ["-w"] : [];
+    const first = runWrapped(beebasm, workDir, runDir, buildDir, main, [], defines, extraArguments);
     const wrapperFile = path.resolve(buildDir, Wrapper);
     const sources = new Set(
         [...first.stderr.matchAll(Including)]
@@ -300,13 +310,22 @@ export function assemble(config, workDir, buildDir, beebasm) {
         }
     });
     const names = [...new Set(texts.flatMap(assignedNames))];
-    const { stdout, names: kept } = runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines);
+    const { stdout, names: kept } = runWrapped(
+        beebasm,
+        workDir,
+        runDir,
+        buildDir,
+        main,
+        names,
+        defines,
+        extraArguments,
+    );
     const saved = new Map();
     for (const [, file] of stdout.matchAll(SavingFile)) {
         if (saved.has(file)) throw new Error(`${config.source.assemble} saves ${file} twice`);
         saved.set(file, readFileSync(path.resolve(runDir, file)));
     }
-    narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines);
+    narrowToAssembled(definitions, beebasm, workDir, runDir, buildDir, main, defines, extraArguments);
     return {
         listing: stdout,
         dump: readFileSync(path.join(buildDir, LabelsFile), "latin1"),
