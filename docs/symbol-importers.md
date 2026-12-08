@@ -741,6 +741,15 @@ also MIT, so the notice quotes both (`rocket-beeb.asm` keeps Simon's header too)
 installs the player, so the in-memory check types `CALL &2003` (its play entry) at the BASIC prompt and runs to the first
 music update and a few seconds beyond.
 
+## TeleTexel
+
+`symbols/configs/teletexel.json` makes one set, `visualiser`, from [mode7-sprites](https://github.com/kieranhj/mode7-sprites),
+Kieran Connell's TeleTexel (a MODE 7 music visualiser treating the screen as a 76 x 75 pixel canvas), under his MIT
+licence: two regions over M7Plot, either side of the two `RND` star tables (`&292A-&2957`), which differ in every build.
+The repository's `m7plot.ssd` is built from the same source and differs from a fresh build only in those bytes; with them
+in a region, the anchors couldn't tell the disc from the set. The two star tables' names are left out with them. The
+in-memory check runs it on a Model B to its main loop and a few seconds on.
+
 ## Raster FX
 
 `symbols/configs/raster-fx.json` makes one set, `demo`, from [raster-fx](https://github.com/kieranhj/raster-fx), Kieran
