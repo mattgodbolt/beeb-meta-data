@@ -1,0 +1,48 @@
+{
+  "id": "hackrom",
+  "name": "HackROM",
+  "importer": "tass",
+  "licence": "LicenseRef-hackrom-1993",
+  "notice": "The names are HackROM's, by James Bonfield and Stephen Youell, in the source Tom Seddon published, whose README says:\n\n\"This code is copyright 1993 by James Bonfield and Stephen Youell. You may copy and distribute copies of this source code provided that this copyright notice stays intact and that it is distributed without charge. You may modify this code and redistribute provided you clearly document your changes. This code carries no warranty and the authors do not hold themselves responsible for any death or mutilation caused by use of the code ;-)\"\n\nThis set is distributed without charge, from the source at the commit below. Its names are those of Tom Seddon's updated version, 1.19; his changes to the original are documented in that repository.",
+  "home": "https://github.com/tom-seddon/hackrom",
+  "source": {
+    "repository": "https://github.com/tom-seddon/hackrom",
+    "commit": "2d01800ad0f5fc91b540ef42bd90ec2bd296778e"
+  },
+  "system": false,
+  "tassOptions": ["--m65xx", "--nostart", "-Wall", "-Wno-implied-reg", "-DVERSION=\"1.19\""],
+  "bytesPerAnchor": 2048,
+  "spreadAnchors": 6,
+  "sets": [
+    {
+      "id": "1.19",
+      "title": "HackROM 1.19",
+      "assemble": "src/hackrom.s65",
+      "base": "&8000",
+      "rom": {
+        "url": "https://raw.githubusercontent.com/tom-seddon/hackrom/2d01800ad0f5fc91b540ef42bd90ec2bd296778e/releases/1.19/hackrom.rom",
+        "key": "025fccbd8c330a1a4b6170e7b96f16e6"
+      },
+      "home": "https://github.com/tom-seddon/hackrom/blob/master/src/hackrom.s65",
+      "regions": [
+        {
+          "name": "low",
+          "from": "&8000",
+          "to": "&9000"
+        },
+        {
+          "name": "middle",
+          "from": "&9000",
+          "to": "&B000"
+        },
+        {
+          "name": "high",
+          "from": "&B000",
+          "to": "&B250"
+        }
+      ]
+    }
+  ],
+  "globals": [],
+  "check": "hackrom-check.js"
+}
