@@ -830,8 +830,8 @@ entry and while it renders.
 David Given's chiptune tracker for the BBC Micro (SN76489), under its two-clause BSD licence (COPYING). One region over
 `btrack`, the program. The source's macros are named like mnemonics (`macro incw`), so the config sets
 `allowMnemonicMacros`, as the Makefile's `-w` does. The four names in `player_routine`'s inner scope (`loop`, `next`,
-`drum`, `exit`) are `leaveOut`, since beebasm's dump gives `player_routine.exit` twice and the importer can't place
-them. `btracker.ssd` is the disc the check boots, to the editor and through its three screens.
+`drum`, `exit`) are `leaveOut`: the importer reads them from the source as `player_routine.{}.loop` (a bare `{` inside
+the routine), but beebasm's dump names them `player_routine.loop`, so it finds no place for them. `btracker.ssd` is the disc the check boots, to the editor and through its three screens.
 
 ## Karateka
 
