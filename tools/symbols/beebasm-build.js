@@ -153,8 +153,8 @@ export function memoryOperandNames(text) {
 export function wrapperSource(main, names, defines = {}) {
     const quoted = (text) => `"${text.replaceAll('"', '""')}"`;
     for (const [name, value] of Object.entries(defines))
-        if (!/^[A-Za-z_]\w*$/.test(name) || /[\r\n]/.test(value))
-            throw new Error(`The config's define ${name} isn't a name and a one-line expression`);
+        if (!/^[A-Za-z_]\w*$/.test(name) || /[\r\n:]/.test(value))
+            throw new Error(`The config's define ${name} isn't a name and a one-statement expression`);
     return [
         ...Object.entries(defines).map(([name, value]) => `${name} = ${value}`),
         `INCLUDE ${quoted(main)}`,
@@ -180,7 +180,7 @@ function undefinedAt(output, wrapper) {
  * would hold it.
  * @returns {{stdout: string, stderr: string, names: string[]}}
  */
-function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines) {
+function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines = {}) {
     const wrapper = path.join(buildDir, Wrapper);
     const labels = path.join(buildDir, LabelsFile);
     let kept = [...names];
@@ -212,7 +212,7 @@ function runWrapped(beebasm, workDir, runDir, buildDir, main, names, defines) {
         }
         const line = undefinedAt(output, wrapper);
         // The wrapper's defines come first, then its INCLUDE, then its PRINTs.
-        const name = line === null ? undefined : kept[line - 2 - Object.keys(defines ?? {}).length];
+        const name = line === null ? undefined : kept[line - 2 - Object.keys(defines).length];
         if (name === undefined) {
             const errors = output.split("\n").filter((text) => /error/i.test(text));
             throw new Error(`beebasm failed on ${main}: ${errors.join("\n") || output.trim()}`);

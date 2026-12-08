@@ -303,9 +303,10 @@ describe("wrapperSource", () => {
         ]);
     });
 
-    it("refuses a define that isn't a name and a one-line expression", () => {
+    it("refuses a define that isn't a name and a one-statement expression", () => {
         expect(() => wrapperSource("main.asm", [], { "A B": "1" })).toThrow(/define A B/);
         expect(() => wrapperSource("main.asm", [], { A: "1\nB = 2" })).toThrow(/define A/);
+        expect(() => wrapperSource("main.asm", [], { A: '1 : INCLUDE "x"' })).toThrow(/define A/);
     });
 
     it("assigns the config's defines first, as beebasm's -D would", () => {
