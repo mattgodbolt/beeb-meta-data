@@ -22,13 +22,20 @@ import {
 
 // Acts as beebasm 1.11 would on the importer's wrapper: a PRINT of `scoped` stops it as an undefined
 // symbol, its PUTFILE fails until the file it puts is there, and its SAVE fails until the directory it
-// saves into is there.
+// saves into is there, and its SAVE with no filename fails without a default output file.
 const StubBeebasm = `#!/bin/sh
 if [ "$1" = "--help" ]; then echo "beebasm 1.11"; echo; echo "Possible options:"; exit 0; fi
 wrapper=$2
 labels=$6
 echo "Including file $wrapper" >&2
 echo "Including file src/main.asm" >&2
+if grep -qi '^save [^"]' src/main.asm; then
+    if [ "$7" != "-o" ]; then
+        echo "src/main.asm:2: error: Cannot specify SAVE without a filename if no default output filename has been specified." >&2; exit 1
+    fi
+    printf 'XYZ' > "$8"
+    printf "Saving file '%s'\\n" "$8"
+fi
 line=$(grep -n ', scoped$' "$wrapper" | cut -d: -f1)
 if [ -n "$line" ]; then echo "$wrapper:$line: error: Symbol not defined."; exit 1; fi
 if [ ! -f gen/MAP ]; then
@@ -144,6 +151,16 @@ describe("a beebasm build", () => {
         const config = { source: { assemble: "src/main.asm", defines: { MUSIC: "1", SKY: "4" } } };
         const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
         expect(made.names).toEqual(["ptr"]);
+    });
+
+    it("gives beebasm a default output file, for a source that saves with no filename", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "ptr = &70\nsave start, end, &3906, &1900\n.start LDA ptr\n");
+        const config = { source: { assemble: "src/main.asm" } };
+        const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
+        expect(made.names).toEqual(["ptr"]);
+        expect(new Map(made.saved).get("jsbeeb-symbols.out")).toEqual(Buffer.from("XYZ"));
     });
 
     it("keeps the place beebasm assembles of a name an IF and its ELSE define, one place for a line that defines it twice, leaving the work copy unmarked", () => {

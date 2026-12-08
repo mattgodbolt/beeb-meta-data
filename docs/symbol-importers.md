@@ -271,6 +271,8 @@ A beebasm title's config differs from a baron title's in a few ways.
   stores don't keep anchors off what they copy. Stores are read from the code of the files the set's regions cover, so
   a loader whose own code isn't in a region keeps nothing off. A move that names no label, or matches no copy loop or
   store in the set's regions, is an error.
+- A `SAVE` with no filename saves as `jsbeeb-symbols.out`, the default output file the importer gives beebasm (in the
+  copy of the checkout it runs in), so a region names it as its `file`.
 - `source.defines` is a map from a name to a beebasm expression (`"MUSIC": "1"`), assigned in the wrapper before the
   source is INCLUDEd, which is what `-D name=value` does; a title whose Makefile assembles each program with its own
   flags gets a config per program. There's no `stripScope`, `tableSizes`, `globalsSections` or `leftToSystemSets` yet,
