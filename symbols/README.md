@@ -34,6 +34,15 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `teletexel-visualiser.json`                   | [mode7-sprites' source](https://github.com/kieranhj/mode7-sprites)                                | `import-beebasm.js`      |
 | `vgmplay-player.json`                         | [vgmplay's source](https://github.com/kieranhj/vgmplay)                                           | `import-beebasm.js`      |
 | `raster-fx-demo.json`                         | [Raster FX's source](https://github.com/kieranhj/raster-fx)                                       | `import-beebasm.js`      |
+| `california-games-front.json`                 | [California Games' front end](https://github.com/huppy/California-Games-for-BBC-Micro)            | `import-beebasm.js`      |
+| `california-games-main.json`                  | [California Games' Half Pipe](https://github.com/huppy/California-Games-for-BBC-Micro)            | `import-beebasm.js`      |
+| `california-games-footbag.json`               | [California Games' Foot Bag](https://github.com/huppy/California-Games-for-BBC-Micro)             | `import-beebasm.js`      |
+| `california-games-surfing.json`               | [California Games' Surfing](https://github.com/huppy/California-Games-for-BBC-Micro)              | `import-beebasm.js`      |
+| `california-games-surfing-judges.json`        | [California Games' Surfing's judges](https://github.com/huppy/California-Games-for-BBC-Micro)     | `import-beebasm.js`      |
+| `california-games-trophy.json`                | [California Games' the trophy ceremony](https://github.com/huppy/California-Games-for-BBC-Micro)  | `import-beebasm.js`      |
+| `california-games-flydisk.json`               | [California Games' Flying Disk](https://github.com/huppy/California-Games-for-BBC-Micro)          | `import-beebasm.js`      |
+| `california-games-bmx.json`                   | [California Games' BMX](https://github.com/huppy/California-Games-for-BBC-Micro)                  | `import-beebasm.js`      |
+| `california-games-skating.json`               | [California Games' Roller Skating](https://github.com/huppy/California-Games-for-BBC-Micro)       | `import-beebasm.js`      |
 | `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                                   | `import-beebasm.js`      |
 | `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                                   | `import-beebasm.js`      |
 | `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                                    | `import-beebasm.js`      |

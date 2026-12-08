@@ -1,0 +1,33 @@
+{
+  "id": "california-games-front",
+  "licence": "MIT",
+  "notice": "The names are the port's, from the repository's source, under this licence:\n\nMIT License\n\nCopyright (c) 2026 Nathan Huppatz\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n-------------------------------------------------------------------------------\n\nThis licence covers the port's own source code, tools and documentation.\n\nIt does not cover the game. California Games(R) is a trademark of Epyx\nGames, LLC. The game's design, graphics, music, sounds, text and data\ntables, which src/data/ and the disk images in disks/ carry, belong to\nEpyx Games, LLC, and are distributed here with its permission for a free,\nnon-commercial conversion only.\n\nThe repository's README says that licence covers the port's own source code, tools and documentation, and not California Games' design, graphics, music, sounds, text and data, which belong to Epyx Games, LLC and are used with its permission for a free, non-commercial conversion. This set holds names for the port's code only.",
+  "source": {
+    "repository": "https://github.com/huppy/California-Games-for-BBC-Micro",
+    "commit": "071e808c180bf58c284f2e87b3edf9990ef8b0a0",
+    "assembler": "beebasm",
+    "assemble": "src/front.asm",
+    "disc": "disks/CALGAMES.ssd",
+    "directory": "src",
+    "defines": {
+      "MUSIC": "1",
+      "DOUBLE_SIDED": "0"
+    }
+  },
+  "bytesPerAnchor": 64,
+  "spreadAnchors": 3,
+  "check": "california-games-front-check.js",
+  "sets": [
+    {
+      "id": "front",
+      "title": "California Games front end",
+      "regions": [
+        {
+          "name": "front",
+          "file": "FRONT"
+        }
+      ]
+    }
+  ],
+  "name": "California Games (BBC Micro port)"
+}

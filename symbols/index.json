@@ -680,6 +680,235 @@
       }
     },
     {
+      "url": "sets/california-games-bmx-bmx.json",
+      "licence": "MIT",
+      "regions": {
+        "bmx": {
+          "start": "0x1900",
+          "end": "0x5d77",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1906", "bytes": "a5ebc5ecd015" },
+            { "at": "0x30b5", "bytes": "a55ef029ade65c" },
+            { "at": "0x549c", "bytes": "0016213f4c57" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-flydisk-flydisk.json",
+      "licence": "MIT",
+      "regions": {
+        "flydisk": {
+          "start": "0x1900",
+          "end": "0x7464",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x250d", "bytes": "a506c502d008" },
+            { "at": "0x3790", "bytes": "60a9ff851c851d" },
+            { "at": "0x5650", "bytes": "bd98569df007" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-footbag-footbag.json",
+      "licence": "MIT",
+      "regions": {
+        "footbag": {
+          "start": "0x1900",
+          "end": "0x57f6",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1a84", "bytes": "60a2008a8513" },
+            { "at": "0x351b", "bytes": "207f3c4c6d3a" },
+            { "at": "0x5234", "bytes": "a9008d5c198d5d19" }
+          ]
+        },
+        "fbdata": {
+          "start": "0x5800",
+          "end": "0x61ed",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5960", "bytes": "def2f42edb1d" },
+            { "at": "0x5c40", "bytes": "f19c9307ffd3" },
+            { "at": "0x61cb", "bytes": "050a0003f7fb" }
+          ]
+        },
+        "fbcode": {
+          "start": "0x1100",
+          "end": "0x18f3",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1100", "bytes": "20933ba200bd007c" },
+            { "at": "0x14e1", "bytes": "a500c907b006" },
+            { "at": "0x1665", "bytes": "49ff1869018d4b08" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-front-front.json",
+      "licence": "MIT",
+      "regions": {
+        "front": {
+          "start": "0x1900",
+          "end": "0x2ff8",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9ad8a900" },
+            { "at": "0x20e2", "bytes": "ae2c04e030b014" },
+            { "at": "0x2869", "bytes": "fe770448209a28" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-main-halfpipe.json",
+      "licence": "MIT",
+      "regions": {
+        "halfpip": {
+          "start": "0x1900",
+          "end": "0x55e1",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9ad8a916" },
+            { "at": "0x2d64", "bytes": "297f8587a9c0" },
+            { "at": "0x558d", "bytes": "010203040306" }
+          ]
+        },
+        "hpdata": {
+          "start": "0x5b80",
+          "end": "0x5f6e",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5c84", "bytes": "48454c44204f" },
+            { "at": "0x5cd4", "bytes": "4449444e2754" },
+            { "at": "0x5f00", "bytes": "ad8203f00cc902" }
+          ]
+        },
+        "hpmusic": {
+          "start": "0x1100",
+          "end": "0x18fb",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1100", "bytes": "a202a9009d0601" },
+            { "at": "0x13bc", "bytes": "68dd6d01f009" },
+            { "at": "0x1652", "bytes": "ffcd8a08ce8b" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-skating-skating.json",
+      "licence": "MIT",
+      "regions": {
+        "low": {
+          "start": "0x0400",
+          "end": "0x0653",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0400", "bytes": "78a20d8e00fe" },
+            { "at": "0x04eb", "bytes": "a9048d00fea903" },
+            { "at": "0x0591", "bytes": "49078dd308a203" }
+          ]
+        },
+        "ground": {
+          "start": "0x1100",
+          "end": "0x18f3",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1101", "bytes": "0204081000c0" },
+            { "at": "0x1567", "bytes": "a200cc5b0df05b" },
+            { "at": "0x16d3", "bytes": "49d7f019df40" }
+          ]
+        },
+        "event": {
+          "start": "0x0a00",
+          "end": "0x0c0c",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0a00", "bytes": "c906d0034c7d0a" },
+            { "at": "0x0ab6", "bytes": "8d0d0c60001a" },
+            { "at": "0x0be8", "bytes": "00f0c030f0f0" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-surfing-judges-judges.json",
+      "licence": "MIT",
+      "regions": {
+        "surfjdg": {
+          "start": "0x1900",
+          "end": "0x23ca",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9aa200bd211e" },
+            { "at": "0x1cc5", "bytes": "bc27048a18790b1e" },
+            { "at": "0x2122", "bytes": "040a03000b09" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-surfing-surfing.json",
+      "licence": "MIT",
+      "regions": {
+        "surfing": {
+          "start": "0x1900",
+          "end": "0x5740",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9a20e057" },
+            { "at": "0x2dc1", "bytes": "1875449d6f0b" },
+            { "at": "0x483d", "bytes": "a9ff8d030cad7a0b" }
+          ]
+        },
+        "once": {
+          "start": "0x5740",
+          "end": "0x58bf",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5770", "bytes": "9107c8d0fbe608" },
+            { "at": "0x57e0", "bytes": "a227a9209dc907" },
+            { "at": "0x5840", "bytes": "ca3008c8b96958" }
+          ]
+        },
+        "surfpit": {
+          "start": "0x0100",
+          "end": "0x0176",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x0100", "bytes": "060d0e000601" },
+            { "at": "0x013b", "bytes": "2922201f111a" }
+          ]
+        },
+        "surfenv": {
+          "start": "0x0840",
+          "end": "0x08fa",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0x08f0", "bytes": "010204060709" }]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-trophy-trophy.json",
+      "licence": "MIT",
+      "regions": {
+        "trophy": {
+          "start": "0x1900",
+          "end": "0x3f49",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9a20d91a" },
+            { "at": "0x25e7", "bytes": "b9e802491c62" },
+            { "at": "0x338f", "bytes": "d3d4701a7ace" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/castle-quest-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {

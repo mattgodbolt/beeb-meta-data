@@ -767,6 +767,31 @@ Connell's raster effects framework, under his MIT licence: one region over MyFX,
 `raster-fx.ssd` is what the source builds. The in-memory check runs it on a Model B to its main loop and a few seconds
 into the effect.
 
+## California Games
+
+`symbols/configs/california-games-*.json` make one set each for the programs of [California-Games-for-BBC-Micro](https://github.com/huppy/California-Games-for-BBC-Micro),
+Nathan Huppatz's port, under his MIT licence. The licence covers the port's own source; the repository's README says
+Epyx Games, LLC owns the game's design, graphics, music, sounds, text and data, and that the port uses them with its
+permission. The sets hold names for the port's code only, and each `notice` says so.
+
+The Makefile assembles each program on its own with its own flags, so there is a config per program, each with
+`source.defines` (`-D MUSIC=1`, and so on) as its command line has them. `front` is the front end (`MUSIC=1`,
+`DOUBLE_SIDED=0`, as the single-sided disc is built), `main` Half Pipe (`HAND_PLANT_ASSIST=0`, `MUSIC=1`), `footbag`,
+`surfing`, `surfing-judges` and `trophy` the rest of the first disc, and `flydisk`, `bmx` and `skating` (`MODE2=0`,
+`SKY_COLOUR=4`) the second. The repository's `CALGAMES.ssd` and `CALGAMES2.ssd` are what the source builds.
+
+- Surfing's `once` region is its start-up code, which the top band's file loads over, so it matches only during the
+  load and the check does not expect it.
+- Roller Skating's file holds code its loader copies to run, so its regions are `copyblock` regions at their run
+  addresses. The loader and the rest of the file, in screen memory or without an anchor, have none.
+- Each region is cut where the program's file would reach into screen memory (BMX stops at `program_end`).
+- The data files (poses, pictures, tunes) have no regions, apart from Half Pipe's, Foot Bag's and Surfing's small code
+  and data files.
+
+The in-memory checks boot the disc, press a key at the title, choose Practice from the menu and the event, and play with
+random keys. Surfing's judges are reached by playing a one-event competition out, and the trophy program by running it
+from the BASIC prompt, since the game only shows it to a winner.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),
