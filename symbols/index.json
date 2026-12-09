@@ -1836,6 +1836,38 @@
       }
     },
     {
+      "url": "sets/hackrom-1.19.json",
+      "licence": "LicenseRef-hackrom-1993",
+      "regions": {
+        "low": {
+          "start": "0x8000",
+          "end": "0x9000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x8000", "bytes": "8e30fe4c4780" },
+            { "at": "0x8808", "bytes": "c901d008a203" }
+          ]
+        },
+        "middle": {
+          "start": "0x9000",
+          "end": "0xb000",
+          "minAnchors": 4,
+          "anchors": [
+            { "at": "0x9004", "bytes": "208891a58b2901" },
+            { "at": "0x981b", "bytes": "8a4898aaa584" },
+            { "at": "0xa013", "bytes": "204c9ba90038" },
+            { "at": "0xa87f", "bytes": "a00020d8b0c94c" }
+          ]
+        },
+        "high": {
+          "start": "0xb000",
+          "end": "0xb250",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0xb000", "bytes": "20a18aa90baa" }]
+        }
+      }
+    },
+    {
       "url": "sets/hopper-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
