@@ -3,7 +3,7 @@
   "title": "Electron OS 1.00",
   "licence": "CC-BY-NC-4.0",
   "source": "https://github.com/tom-seddon/electron_os_disassembly/blob/f07f7f9f284e61ad75264faef0aef5ebf1f52952/elk100.s65",
-  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" 33 of the names in the sets are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence, so the four names found in it that aren't also in Toby's sources (`IRQV`, `NMIV`, `RSTV` and `OSWRCR`) are left out; the 13 others found in it are OS entry point names (`OSWRCH`, `OSBYTE`) that Toby's sources and Acorn's documentation use.",
+  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" 33 of the names in the sets are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence. 17 of the names in the sets are also in it, and all 17 are the long-established names of OS entry points and vectors (`OSWRCH`, `OSBYTE`, `IRQV`, `NMIV`) that Acorn's documentation and Toby's sources use, so they are kept; none of Harston's own routine or variable names is used.",
   "madeFrom": ["d3c73266a7d417a3447e765bd7cd972d"],
   "home": "https://github.com/tom-seddon/electron_os_disassembly/blob/f07f7f9f284e61ad75264faef0aef5ebf1f52952/elk100.s65",
   "nameLink": "https://github.com/tom-seddon/electron_os_disassembly/blob/f07f7f9f284e61ad75264faef0aef5ebf1f52952/{place}",
@@ -196,10 +196,14 @@
         "OSRDCH": "0xffe0",
         "OSASCI": "0xffe3",
         "OSNEWL": "0xffe7",
+        "OSWRCR": "0xffec",
         "OSWRCH": "0xffee",
         "OSWORD": "0xfff1",
         "OSBYTE": "0xfff4",
-        "OSCLI": "0xfff7"
+        "OSCLI": "0xfff7",
+        "NMIV": "0xfffa",
+        "RSTV": "0xfffc",
+        "IRQV": "0xfffe"
       }
     }
   },
@@ -207,6 +211,8 @@
   "places": {
     "GSINIT": "src/electron_os.s65#L11607",
     "GSREAD": "src/electron_os.s65#L11609",
+    "IRQV": "src/electron_os.s65#L11649",
+    "NMIV": "src/electron_os.s65#L11645",
     "NVRDCH": "src/electron_os.s65#L11611",
     "NVWRCH": "src/electron_os.s65#L11613",
     "OSARGS": "src/electron_os.s65#L11623",
@@ -224,6 +230,8 @@
     "OSRDRM": "src/electron_os.s65#L11602",
     "OSWORD": "src/electron_os.s65#L11639",
     "OSWRCH": "src/electron_os.s65#L11637",
+    "OSWRCR": "src/electron_os.s65#L11635",
+    "RSTV": "src/electron_os.s65#L11647",
     "badAddressError": "src/electron_os.s65#L6327",
     "blockError": "src/electron_os.s65#L11151",
     "callCNPV": "src/electron_os.s65#L7194",

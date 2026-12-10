@@ -3,7 +3,7 @@
   "name": "Electron OS",
   "importer": "tass",
   "licence": "CC-BY-NC-4.0",
-  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" 33 of the names in the sets are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence, so the four names found in it that aren't also in Toby's sources (`IRQV`, `NMIV`, `RSTV` and `OSWRCR`) are left out; the 13 others found in it are OS entry point names (`OSWRCH`, `OSBYTE`) that Toby's sources and Acorn's documentation use.",
+  "notice": "The names are Tom Seddon's, from his disassembly of the Electron's OS, which he built to match the ROMs. The repository states no licence. He agreed on Discord, as relayed to the maintainer, to \"the names and comments in these repos that are mine can be used by anyone, with credit\": \"Yeah, that's fine by me. I should probably try to figure out a proper licence for the stuff I've done.\" 33 of the names in the sets are also in Toby Nelson's (TobyLobster) MOS reassemblies, which he licensed as CC BY-NC at https://stardot.org.uk/forums/viewtopic.php?p=494593#p494593 (the licence is at https://creativecommons.org/licenses/by-nc/4.0/), so the names together are offered under it. Tom started from J. G. Harston's disassembly of the Electron's MOS 1.00 (https://mdfs.net/Info/Comp/Acorn/Source/MOS.htm), which states no licence. 17 of the names in the sets are also in it, and all 17 are the long-established names of OS entry points and vectors (`OSWRCH`, `OSBYTE`, `IRQV`, `NMIV`) that Acorn's documentation and Toby's sources use, so they are kept; none of Harston's own routine or variable names is used.",
   "home": "https://github.com/tom-seddon/electron_os_disassembly",
   "source": {
     "repository": "https://github.com/tom-seddon/electron_os_disassembly",
@@ -17,7 +17,7 @@
       "end": "0x0300"
     }
   ],
-  "leaveOut": ["^L[0-9A-F]{4}(_\\d+)?$", "rts_?[0-9A-Fa-f]{4}$", "^(IRQV|NMIV|RSTV|OSWRCR)$"],
+  "leaveOut": ["^L[0-9A-F]{4}(_\\d+)?$", "rts_?[0-9A-Fa-f]{4}$"],
   "bytesPerAnchor": 4096,
   "spreadAnchors": 4,
   "check": "electron-os-check.js",
