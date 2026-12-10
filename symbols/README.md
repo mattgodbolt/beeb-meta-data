@@ -22,6 +22,7 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `electron-os-*.json`                          | [Tom Seddon's Electron OS](https://github.com/tom-seddon/electron_os_disassembly)                 | `import-tass.js`         |
 | `bbc-basic-2.json`                            | [acornaeology's BBC BASIC II](https://github.com/acornaeology/bbc-basic)                          | `import-acornaeology.js` |
 | `nfs-*.json`, `anfs-*.json`                   | [acornaeology's NFS and ANFS](https://github.com/acornaeology/acorn-nfs)                          | `import-acornaeology.js` |
+| `pmfs-136.json`                               | [acornaeology's Compact mouse driver](https://github.com/acornaeology/acorn-compact-mouse-driver) | `import-acornaeology.js` |
 | `pipeline-*.json`                             | [PIPELINE's source](https://github.com/mattgodbolt/pipeline-disasm)                               | `import-baron.js`        |
 | `scorched-earth-game.json`                    | [Scorched Earth's source](https://github.com/mattgodbolt/beeb-scorched-earth)                     | `import-baron.js`        |
 | `nevryon-game.json`                           | [Nevryon's disassembly](https://github.com/waitingforvsync/nevryon)                               | `import-beebasm.js`      |
@@ -30,6 +31,24 @@ describes. None of this data is under this repository's GPL; each set has its ow
 | `xmos-rom.json`                               | [XMOS's source](https://github.com/mattgodbolt/xmos)                                              | `import-beebasm.js`      |
 | `xmos-1992-rom.json`                          | [XMOS's source](https://github.com/mattgodbolt/xmos), its 1992 branch                             | `import-beebasm.js`      |
 | `teletext-canvas-viewer.json`                 | [Teletext Canvas's source](https://github.com/kieranhj/teletext-canvas)                           | `import-beebasm.js`      |
+| `rocket-beeb-demo.json`                       | [rocket-beeb's source](https://github.com/kieranhj/rocket-beeb)                                   | `import-beebasm.js`      |
+| `teletexel-visualiser.json`                   | [mode7-sprites' source](https://github.com/kieranhj/mode7-sprites)                                | `import-beebasm.js`      |
+| `vgmplay-player.json`                         | [vgmplay's source](https://github.com/kieranhj/vgmplay)                                           | `import-beebasm.js`      |
+| `raster-fx-demo.json`                         | [Raster FX's source](https://github.com/kieranhj/raster-fx)                                       | `import-beebasm.js`      |
+| `california-games-front.json`                 | [California Games' front end](https://github.com/huppy/California-Games-for-BBC-Micro)            | `import-beebasm.js`      |
+| `california-games-main.json`                  | [California Games' Half Pipe](https://github.com/huppy/California-Games-for-BBC-Micro)            | `import-beebasm.js`      |
+| `california-games-footbag.json`               | [California Games' Foot Bag](https://github.com/huppy/California-Games-for-BBC-Micro)             | `import-beebasm.js`      |
+| `california-games-surfing.json`               | [California Games' Surfing](https://github.com/huppy/California-Games-for-BBC-Micro)              | `import-beebasm.js`      |
+| `california-games-surfing-judges.json`        | [California Games' Surfing judges](https://github.com/huppy/California-Games-for-BBC-Micro)       | `import-beebasm.js`      |
+| `california-games-trophy.json`                | [California Games' trophy ceremony](https://github.com/huppy/California-Games-for-BBC-Micro)      | `import-beebasm.js`      |
+| `california-games-flydisk.json`               | [California Games' Flying Disk](https://github.com/huppy/California-Games-for-BBC-Micro)          | `import-beebasm.js`      |
+| `california-games-bmx.json`                   | [California Games' BMX](https://github.com/huppy/California-Games-for-BBC-Micro)                  | `import-beebasm.js`      |
+| `california-games-skating.json`               | [California Games' Roller Skating](https://github.com/huppy/California-Games-for-BBC-Micro)       | `import-beebasm.js`      |
+| `voltmace-keypad.json`                        | [Voltmace Delta 14B's KEYPAD source](https://github.com/acornaeology/voltmace-delta14b-driver)    | `import-beebasm.js`      |
+| `voltmace-joystik.json`                       | [Voltmace Delta 14B's JOYSTIK source](https://github.com/acornaeology/voltmace-delta14b-driver)   | `import-beebasm.js`      |
+| `bogomandel.json`                             | [Bogomandel's source](https://github.com/davidgiven/bogomandel)                                   | `import-beebasm.js`      |
+| `bbc-shadow-ram.json`                         | [bbc-shadow-ram's source](https://github.com/simondotm/bbc-shadow-ram)                            | `import-beebasm.js`      |
+| `btracker.json`                               | [b-tracker's source](https://github.com/davidgiven/btracker)                                      | `import-beebasm.js`      |
 | `stipple-256-intro.json`                      | [Stipple 256's source](https://github.com/kieranhj/stipple-256)                                   | `import-beebasm.js`      |
 | `karateka-demo.json`                          | [Karateka's source](https://github.com/simondotm/beeb-karateka)                                   | `import-beebasm.js`      |
 | `beeb-step-demo.json`                         | [Beeb-Step's source](https://github.com/bitshifters/beeb-step)                                    | `import-beebasm.js`      |

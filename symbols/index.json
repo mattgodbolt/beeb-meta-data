@@ -496,6 +496,22 @@
       }
     },
     {
+      "url": "sets/bbc-shadow-ram-demo.json",
+      "licence": "MIT",
+      "regions": {
+        "main": {
+          "start": "0x0e00",
+          "end": "0x0ea7",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0e00", "bytes": "78ad00c0a849ff" },
+            { "at": "0x0e61", "bytes": "20000ef00ea200" },
+            { "at": "0x0e70", "bytes": "e8d0f560a916" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/beeb-step-demo.json",
       "licence": "MIT",
       "regions": {
@@ -528,6 +544,32 @@
             { "at": "0x1752", "bytes": "a044ea88d0fc" },
             { "at": "0x2990", "bytes": "200629a9088514" },
             { "at": "0x3f33", "bytes": "86051027a2ae" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/bogomandel-program.json",
+      "licence": "BSD-2-Clause",
+      "regions": {
+        "main": {
+          "start": "0x2000",
+          "end": "0x2721",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x204e", "bytes": "788d30fe85f4" },
+            { "at": "0x2327", "bytes": "e67aa57a6ab008" },
+            { "at": "0x24c9", "bytes": "a9698dd924a97d" }
+          ]
+        },
+        "setscrn": {
+          "start": "0x2000",
+          "end": "0x242e",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x2072", "bytes": "8a4ab1819004" },
+            { "at": "0x2170", "bytes": "aaca8e8c8600" },
+            { "at": "0x2303", "bytes": "84a44455aa00" }
           ]
         }
       }
@@ -568,6 +610,22 @@
             { "at": "0x1575", "bytes": "60a22aa000a901" },
             { "at": "0x21b9", "bytes": "08fc4601804f" },
             { "at": "0x3147", "bytes": "41cf82cb50cc" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/btracker-program.json",
+      "licence": "BSD-2-Clause",
+      "regions": {
+        "main": {
+          "start": "0x1300",
+          "end": "0x2c5c",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x130e", "bytes": "95ffcad0fba910" },
+            { "at": "0x1b89", "bytes": "6038e930903a" },
+            { "at": "0x23ee", "bytes": "a20ba024202d23" }
           ]
         }
       }
@@ -675,6 +733,235 @@
           "anchors": [
             { "at": "0x4ed8", "bytes": "20e94ea20a8a" },
             { "at": "0x51b9", "bytes": "a9008dea5160" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-bmx-bmx.json",
+      "licence": "MIT",
+      "regions": {
+        "bmx": {
+          "start": "0x1900",
+          "end": "0x5d77",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1906", "bytes": "a5ebc5ecd015" },
+            { "at": "0x30b5", "bytes": "a55ef029ade65c" },
+            { "at": "0x549c", "bytes": "0016213f4c57" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-flydisk-flydisk.json",
+      "licence": "MIT",
+      "regions": {
+        "flydisk": {
+          "start": "0x1900",
+          "end": "0x7464",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x250d", "bytes": "a506c502d008" },
+            { "at": "0x3790", "bytes": "60a9ff851c851d" },
+            { "at": "0x5650", "bytes": "bd98569df007" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-footbag-footbag.json",
+      "licence": "MIT",
+      "regions": {
+        "footbag": {
+          "start": "0x1900",
+          "end": "0x57f6",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1a84", "bytes": "60a2008a8513" },
+            { "at": "0x351b", "bytes": "207f3c4c6d3a" },
+            { "at": "0x5234", "bytes": "a9008d5c198d5d19" }
+          ]
+        },
+        "fbdata": {
+          "start": "0x5800",
+          "end": "0x61ed",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5960", "bytes": "def2f42edb1d" },
+            { "at": "0x5c40", "bytes": "f19c9307ffd3" },
+            { "at": "0x61cb", "bytes": "050a0003f7fb" }
+          ]
+        },
+        "fbcode": {
+          "start": "0x1100",
+          "end": "0x18f3",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1100", "bytes": "20933ba200bd007c" },
+            { "at": "0x14e1", "bytes": "a500c907b006" },
+            { "at": "0x1665", "bytes": "49ff1869018d4b08" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-front-front.json",
+      "licence": "MIT",
+      "regions": {
+        "front": {
+          "start": "0x1900",
+          "end": "0x2ff8",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9ad8a900" },
+            { "at": "0x20e2", "bytes": "ae2c04e030b014" },
+            { "at": "0x2869", "bytes": "fe770448209a28" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-main-halfpipe.json",
+      "licence": "MIT",
+      "regions": {
+        "halfpip": {
+          "start": "0x1900",
+          "end": "0x55e1",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9ad8a916" },
+            { "at": "0x2d64", "bytes": "297f8587a9c0" },
+            { "at": "0x558d", "bytes": "010203040306" }
+          ]
+        },
+        "hpdata": {
+          "start": "0x5b80",
+          "end": "0x5f6e",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5c84", "bytes": "48454c44204f" },
+            { "at": "0x5cd4", "bytes": "4449444e2754" },
+            { "at": "0x5f00", "bytes": "ad8203f00cc902" }
+          ]
+        },
+        "hpmusic": {
+          "start": "0x1100",
+          "end": "0x18fb",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1100", "bytes": "a202a9009d0601" },
+            { "at": "0x13bc", "bytes": "68dd6d01f009" },
+            { "at": "0x1652", "bytes": "ffcd8a08ce8b" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-skating-skating.json",
+      "licence": "MIT",
+      "regions": {
+        "low": {
+          "start": "0x0400",
+          "end": "0x0653",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0400", "bytes": "78a20d8e00fe" },
+            { "at": "0x04eb", "bytes": "a9048d00fea903" },
+            { "at": "0x0591", "bytes": "49078dd308a203" }
+          ]
+        },
+        "ground": {
+          "start": "0x1100",
+          "end": "0x18f3",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1101", "bytes": "0204081000c0" },
+            { "at": "0x1567", "bytes": "a200cc5b0df05b" },
+            { "at": "0x16d3", "bytes": "49d7f019df40" }
+          ]
+        },
+        "event": {
+          "start": "0x0a00",
+          "end": "0x0c0c",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0a00", "bytes": "c906d0034c7d0a" },
+            { "at": "0x0ab6", "bytes": "8d0d0c60001a" },
+            { "at": "0x0be8", "bytes": "00f0c030f0f0" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-surfing-judges-judges.json",
+      "licence": "MIT",
+      "regions": {
+        "surfjdg": {
+          "start": "0x1900",
+          "end": "0x23ca",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9aa200bd211e" },
+            { "at": "0x1cc5", "bytes": "bc27048a18790b1e" },
+            { "at": "0x2122", "bytes": "040a03000b09" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-surfing-surfing.json",
+      "licence": "MIT",
+      "regions": {
+        "surfing": {
+          "start": "0x1900",
+          "end": "0x5740",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9a20e057" },
+            { "at": "0x2dc1", "bytes": "1875449d6f0b" },
+            { "at": "0x483d", "bytes": "a9ff8d030cad7a0b" }
+          ]
+        },
+        "once": {
+          "start": "0x5740",
+          "end": "0x58bf",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x5770", "bytes": "9107c8d0fbe608" },
+            { "at": "0x57e0", "bytes": "a227a9209dc907" },
+            { "at": "0x5840", "bytes": "ca3008c8b96958" }
+          ]
+        },
+        "surfpit": {
+          "start": "0x0100",
+          "end": "0x0176",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x0100", "bytes": "060d0e000601" },
+            { "at": "0x013b", "bytes": "2922201f111a" }
+          ]
+        },
+        "surfenv": {
+          "start": "0x0840",
+          "end": "0x08fa",
+          "minAnchors": 1,
+          "anchors": [{ "at": "0x08f0", "bytes": "010204060709" }]
+        }
+      }
+    },
+    {
+      "url": "sets/california-games-trophy-trophy.json",
+      "licence": "MIT",
+      "regions": {
+        "trophy": {
+          "start": "0x1900",
+          "end": "0x3f49",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1900", "bytes": "a2ff9a20d91a" },
+            { "at": "0x25e7", "bytes": "b9e802491c62" },
+            { "at": "0x338f", "bytes": "d3d4701a7ace" }
           ]
         }
       }
@@ -2615,6 +2902,21 @@
       }
     },
     {
+      "url": "sets/pmfs-136.json",
+      "licence": "MIT",
+      "regions": {
+        "rom": {
+          "start": "0x8000",
+          "end": "0x9000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x8003", "bytes": "4c1e80821101" },
+            { "at": "0x880d", "bytes": "ad60fee000f004" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/project-thesius-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
@@ -2682,6 +2984,21 @@
             { "at": "0x1361", "bytes": "60a208e000f0f9" },
             { "at": "0x2352", "bytes": "a50bf00320882b" },
             { "at": "0x3245", "bytes": "a22fbd80099d0009" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/raster-fx-demo.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x1d00",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0x1900", "bytes": "78a97f8d4efe" },
+            { "at": "0x1a7f", "bytes": "a20d8e00febd8e1a" }
           ]
         }
       }
@@ -2784,6 +3101,22 @@
             { "at": "0x2c82", "bytes": "bd9507cd6004" },
             { "at": "0x3b33", "bytes": "608665c47830ec" },
             { "at": "0x499a", "bytes": "a900998003c8" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/rocket-beeb-demo.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x2000",
+          "end": "0x5000",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x200f", "bytes": "a948a2aba023" },
+            { "at": "0x3028", "bytes": "06220c1ef219" },
+            { "at": "0x4000", "bytes": "040b129f4520" }
           ]
         }
       }
@@ -3227,6 +3560,32 @@
       }
     },
     {
+      "url": "sets/teletexel-visualiser.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x292a",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1983", "bytes": "c59af0fc20571f" },
+            { "at": "0x1e99", "bytes": "a2008ed61ea000" },
+            { "at": "0x2469", "bytes": "60a204bd487f" }
+          ]
+        },
+        "tables": {
+          "start": "0x2a00",
+          "end": "0x4a42",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x2ec1", "bytes": "28252c2c2f20" },
+            { "at": "0x3d5a", "bytes": "00010f1f1800" },
+            { "at": "0x4610", "bytes": "607c64202a7f" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/teletext-canvas-viewer.json",
       "licence": "MIT",
       "regions": {
@@ -3455,6 +3814,22 @@
       }
     },
     {
+      "url": "sets/vgmplay-player.json",
+      "licence": "MIT",
+      "regions": {
+        "code": {
+          "start": "0x1900",
+          "end": "0x32e2",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1923", "bytes": "20481ab00738" },
+            { "at": "0x21a1", "bytes": "a31495f918ff" },
+            { "at": "0x2a42", "bytes": "97bb936af87c" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/vindaloo-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {
@@ -3467,6 +3842,48 @@
             { "at": "0x13e0", "bytes": "f0f3f5b2d5a2" },
             { "at": "0x1bf4", "bytes": "a9018d2f1dad371d" },
             { "at": "0x25bb", "bytes": "a900856b8d6523" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/voltmace-joystik-joystik.json",
+      "licence": "MIT",
+      "regions": {
+        "loader": {
+          "start": "0x1900",
+          "end": "0x1a00",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x1909", "bytes": "488a489848201d19" },
+            { "at": "0x1958", "bytes": "adabe8c953d001" },
+            { "at": "0x19bf", "bytes": "150d50412e3d" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/voltmace-keypad-keypad.json",
+      "licence": "MIT",
+      "regions": {
+        "driver": {
+          "start": "0x0a00",
+          "end": "0x0b00",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x0a4f", "bytes": "acd10ac005f01e" },
+            { "at": "0x0a78", "bytes": "c000d006bdd70a" },
+            { "at": "0x0ac2", "bytes": "a9058dd10a68" }
+          ]
+        },
+        "loader": {
+          "start": "0x3900",
+          "end": "0x3a08",
+          "minAnchors": 3,
+          "anchors": [
+            { "at": "0x3906", "bytes": "488a48984820aa39" },
+            { "at": "0x3961", "bytes": "a9168d030c60" },
+            { "at": "0x39d0", "bytes": "a571c90bf004" }
           ]
         }
       }

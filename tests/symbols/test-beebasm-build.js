@@ -22,13 +22,25 @@ import {
 
 // Acts as beebasm 1.11 would on the importer's wrapper: a PRINT of `scoped` stops it as an undefined
 // symbol, its PUTFILE fails until the file it puts is there, and its SAVE fails until the directory it
-// saves into is there.
+// saves into is there, and its SAVE with no filename fails without a default output file.
 const StubBeebasm = `#!/bin/sh
 if [ "$1" = "--help" ]; then echo "beebasm 1.11"; echo; echo "Possible options:"; exit 0; fi
 wrapper=$2
 labels=$6
 echo "Including file $wrapper" >&2
 echo "Including file src/main.asm" >&2
+if grep -qi '^save [^"]' src/main.asm; then
+    if [ "$7" != "-o" ]; then
+        echo "src/main.asm:2: error: Cannot specify SAVE without a filename if no default output filename has been specified." >&2; exit 1
+    fi
+    printf 'XYZ' > "$8"
+    printf "Saving file '%s'\\n" "$8"
+fi
+case " $* " in *" -w "*) ;; *)
+    if grep -qi '^macro incw' src/main.asm; then
+        echo "src/main.asm:1: error: Macro name cannot start with an assembler mnemonic.  Use the -w command-line option to allow this." >&2; exit 1
+    fi ;;
+esac
 line=$(grep -n ', scoped$' "$wrapper" | cut -d: -f1)
 if [ -n "$line" ]; then echo "$wrapper:$line: error: Symbol not defined."; exit 1; fi
 if [ ! -f gen/MAP ]; then
@@ -135,6 +147,40 @@ describe("a beebasm build", () => {
             ]),
         );
         expect(existsSync(path.join(dir, "build", "marked"))).toBe(false);
+    });
+
+    it("still drops a nested name when the config has defines, which shift the wrapper's PRINTs down", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "ptr = &70\n{\nscoped = 1\n}\n.start LDA ptr\n");
+        const config = { source: { assemble: "src/main.asm", defines: { MUSIC: "1", SKY: "4" } } };
+        const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
+        expect(made.names).toEqual(["ptr"]);
+    });
+
+    it("passes -w to beebasm for a source whose macros are named like mnemonics", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "macro incw\nendmacro\nptr = &70\n");
+        const build = (source) => () =>
+            assemble(
+                { source: { assemble: "src/main.asm", ...source } },
+                work,
+                path.join(dir, "build"),
+                stub("beebasm", StubBeebasm),
+            );
+        expect(build({})).toThrow("Macro name cannot start with an assembler mnemonic");
+        expect(build({ allowMnemonicMacros: true })().names).toEqual(["ptr"]);
+    });
+
+    it("gives beebasm a default output file, for a source that saves with no filename", () => {
+        const work = path.join(dir, "work");
+        mkdirSync(path.join(work, "src"), { recursive: true });
+        writeFileSync(path.join(work, "src", "main.asm"), "ptr = &70\nsave start, end, &3906, &1900\n.start LDA ptr\n");
+        const config = { source: { assemble: "src/main.asm" } };
+        const made = assemble(config, work, path.join(dir, "build"), stub("beebasm", StubBeebasm));
+        expect(made.names).toEqual(["ptr"]);
+        expect(new Map(made.saved).get("jsbeeb-symbols.out")).toEqual(Buffer.from("XYZ"));
     });
 
     it("keeps the place beebasm assembles of a name an IF and its ELSE define, one place for a line that defines it twice, leaving the work copy unmarked", () => {
@@ -290,6 +336,21 @@ describe("wrapperSource", () => {
             'INCLUDE "/src/a ""b"".asm"',
             `PRINT "${PrintPrefix}:ptr:", ptr`,
             `PRINT "${PrintPrefix}:count:", count`,
+            "",
+        ]);
+    });
+
+    it("refuses a define that isn't a name and a one-statement expression", () => {
+        expect(() => wrapperSource("main.asm", [], { "A B": "1" })).toThrow(/define A B/);
+        expect(() => wrapperSource("main.asm", [], { A: "1\nB = 2" })).toThrow(/define A/);
+        expect(() => wrapperSource("main.asm", [], { A: '1 : INCLUDE "x"' })).toThrow(/define A/);
+    });
+
+    it("assigns the config's defines first, as beebasm's -D would", () => {
+        expect(wrapperSource("main.asm", [], { MUSIC: "1", SKY: "4" }).split("\n")).toEqual([
+            "MUSIC = 1",
+            "SKY = 4",
+            'INCLUDE "main.asm"',
             "",
         ]);
     });

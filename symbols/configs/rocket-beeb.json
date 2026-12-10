@@ -1,0 +1,27 @@
+{
+  "id": "rocket-beeb",
+  "licence": "MIT",
+  "notice": "The names are rocket-beeb's, under this licence:\n\nMIT License\n\nCopyright (c) 2021 Kieran Connell\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nIts music player, lib/vgcplayer.asm and its headers, is Simon Morris's vgm-player-bbc (https://github.com/simondotm/vgm-player-bbc), and its names are his, under this licence:\n\nMIT License\n\nCopyright (c) 2018 Simon M\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+  "source": {
+    "repository": "https://github.com/kieranhj/rocket-beeb",
+    "commit": "bf68cec4c40c5e20316c91693f29a77467b35366",
+    "assembler": "beebasm",
+    "assemble": "rocket-beeb.asm",
+    "disc": "rocket-beeb.ssd"
+  },
+  "bytesPerAnchor": 64,
+  "spreadAnchors": 3,
+  "check": "rocket-beeb-check.js",
+  "sets": [
+    {
+      "id": "demo",
+      "title": "Rocket BBC",
+      "regions": [
+        {
+          "name": "code",
+          "file": "Main"
+        }
+      ]
+    }
+  ]
+}

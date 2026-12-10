@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "title": "Shadow RAM demo",
+  "licence": "MIT",
+  "source": "https://github.com/simondotm/bbc-shadow-ram/tree/20ac410ea28d9ce1c5dca5467356ca9309ac8fa2",
+  "notice": "The names are bbc-shadow-ram's, under this licence:\n\nMIT License\n\nCopyright (c) 2017 Simon M\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+  "madeFrom": ["613b01bfd2312a38e5825e44a3086a70"],
+  "nameLink": "https://github.com/simondotm/bbc-shadow-ram/blob/20ac410ea28d9ce1c5dca5467356ca9309ac8fa2/{place}",
+  "regions": {
+    "main": {
+      "start": "0x0e00",
+      "end": "0x0ea7",
+      "minAnchors": 3,
+      "anchors": [
+        { "at": "0x0e00", "bytes": "78ad00c0a849ff" },
+        { "at": "0x0e61", "bytes": "20000ef00ea200" },
+        { "at": "0x0e70", "bytes": "e8d0f560a916" }
+      ],
+      "symbols": {
+        "check_master": "0x0e00",
+        "fill_screen": "0x0e13",
+        "fill_screen.loop": "0x0e15",
+        "shadow_init_buffers": "0x0e25",
+        "shadow_swap_buffers": "0x0e32",
+        "error_text": "0x0e3b",
+        "entry": "0x0e61",
+        "entry.loop": "0x0e68",
+        "entry.quit": "0x0e73",
+        "entry.ok": "0x0e74",
+        "entry.main_loop": "0x0e98"
+      }
+    }
+  },
+  "globals": {},
+  "places": {
+    "check_master": "shadow.asm#L16",
+    "entry": "shadow.asm#L71",
+    "entry.loop": "shadow.asm#L77",
+    "entry.main_loop": "shadow.asm#L117",
+    "entry.ok": "shadow.asm#L86",
+    "entry.quit": "shadow.asm#L83",
+    "error_text": "shadow.asm#L70",
+    "fill_screen": "shadow.asm#L32",
+    "fill_screen.loop": "shadow.asm#L35",
+    "shadow_init_buffers": "shadow.asm#L49",
+    "shadow_swap_buffers": "shadow.asm#L62"
+  }
+}

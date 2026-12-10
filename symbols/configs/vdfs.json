@@ -5,7 +5,7 @@
   "notice": "The names are the labels of jsbeeb's VDFS ROM source (roms-src/vdfs), which Matt Godbolt wrote for jsbeeb and dedicated to the public domain under CC0 1.0 (github.com/mattgodbolt/jsbeeb#1898; roms-src/vdfs/LICENSE).",
   "source": {
     "repository": "https://github.com/mattgodbolt/jsbeeb",
-    "commit": "8421cc982fa922d2b8e8ec561c8cb292c2d4d119",
+    "commit": "51419685713d4ba9fca353bebb633c456f34a482",
     "assemble": ["roms-src/vdfs/vdfs.6502"]
   },
   "rom": {

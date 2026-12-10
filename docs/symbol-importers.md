@@ -271,8 +271,14 @@ A beebasm title's config differs from a baron title's in a few ways.
   stores don't keep anchors off what they copy. Stores are read from the code of the files the set's regions cover, so
   a loader whose own code isn't in a region keeps nothing off. A move that names no label, or matches no copy loop or
   store in the set's regions, is an error.
-- There's no `defines`, `stripScope`, `tableSizes`, `globalsSections` or `leftToSystemSets` yet, as nothing has
-  needed them.
+- A `SAVE` with no filename saves as `jsbeeb-symbols.out`, the default output file the importer gives beebasm (in the
+  copy of the checkout it runs in), so a region names it as its `file`.
+- `source.allowMnemonicMacros: true` runs beebasm with `-w`, for a source whose macros are named like mnemonics
+  (`macro incw`), as its Makefile does.
+- `source.defines` is a map from a name to a beebasm expression (`"MUSIC": "1"`), assigned in the wrapper before the
+  source is INCLUDEd, which is what `-D name=value` does; a title whose Makefile assembles each program with its own
+  flags gets a config per program. There's no `stripScope`, `tableSizes`, `globalsSections` or `leftToSystemSets` yet,
+  as nothing has needed them.
 
 The build copies the checkout (a SAVE writes wherever its source says) and runs beebasm with `-v -dd -labels` on a
 wrapper that INCLUDEs the main source and then PRINTs each name the sources assign with `=`, since beebasm's dumps
@@ -405,6 +411,12 @@ keeps its own names for the zero page they share. But the address column shows a
 address no other matching set names, and a ROM's set matches whenever the ROM is paged in, not only while its code
 runs. A filing system's ROM stays paged in while a game runs from disc, so its globals would land on the game's memory;
 such a ROM's set has none until the client can scope them (jsbeeb#1252).
+
+The Master Compact's PMFS 136 (`pmfs.json`) is the pointer and mouse driver from the Welcome disc, an 8 KB sideways ROM
+that is only code up to about `&8C00`, so it has one region, `&8000-&9000`, and no globals. Its in-memory check runs it
+in sideways RAM on a Master (jsbeeb has no Compact) and stops where it decodes a `*MOUSE`, since a plain `*HELP` never
+reaches it. Its names are acornaeology's own reverse engineering, under the repository's MIT licence (copyright Acornaeology); its
+references to Tom Seddon's Master MOS disassembly are for the OS calls it relies on.
 
 acornaeology's other disassemblies have no sets. ADFS 1.30 (jsbeeb's `b1770/zADFS.ROM`) took its first names from
 Dominic Beesley's ADFS-multi-target, converted by a script in the repository, and its workspace names from that
@@ -724,6 +736,110 @@ globals. The repository's `bbc/stipple256.ssd` is what the source builds, and th
 `submission/mona-stipple.ssd`, holds the same MONASTP. `bbc/stipple.ssd`, the larger player the intro was cut down
 from, has no set. The in-memory check runs it on a Master until the picture is done.
 
+## VGM Player
+
+`symbols/configs/vgmplay.json` makes one set, `player`, from [vgmplay](https://github.com/kieranhj/vgmplay), Kieran
+Connell's 2016 VGM player (an exomizer-packed tune played through the SN76489), under his MIT licence: one region over
+MyCode, the whole program. The repository's `vgmplay.ssd` is what `vgmplay.6502` builds. The in-memory check runs it on a
+Model B to its main loop and a few seconds into the tune. The source includes Magnus Lind's Exomizer decruncher, with
+no licence text in the file, so `leaveOut` drops its names (the 33 in the file's decruncher, its zero page and tables).
+
+## Rocket BBC
+
+`symbols/configs/rocket-beeb.json` makes one set, `demo`, from [rocket-beeb](https://github.com/kieranhj/rocket-beeb),
+Kieran Connell's demo of the Rocket sync editor with a VGM music player, under his MIT licence: one region over Main, the whole program. Its music
+player (`lib/vgcplayer.asm` and its headers) is Simon Morris's [vgm-player-bbc](https://github.com/simondotm/vgm-player-bbc),
+also MIT, so the notice quotes both (`rocket-beeb.asm` keeps Simon's header too). The repository's `rocket-beeb.ssd` is what the source builds. The disc only
+installs the player, so the in-memory check types `CALL &2003` (its play entry) at the BASIC prompt and runs to the first
+music update and a few seconds beyond.
+
+## TeleTexel
+
+`symbols/configs/teletexel.json` makes one set, `visualiser`, from
+[mode7-sprites](https://github.com/kieranhj/mode7-sprites), Kieran Connell's TeleTexel, under his MIT licence. Its header
+calls it a MODE 7 music visualiser (a 76 x 75 pixel canvas), but the committed source plays no music: it draws a scroller,
+stars and raster bars. Two regions cover M7Plot either side of the two `RND` star tables (`&292A-&2957`), which differ
+in every build. The repository's `m7plot.ssd` is built from the same source and differs from a fresh build only in
+those bytes; with them in a region, the anchors couldn't tell the disc from the set. The two star tables' names are
+left out with them. The font labels come from `Charset_Digital.PNG`, whose origin the repository doesn't state; the set
+holds no glyph data. The in-memory check runs it on a Model B to its main loop and a few seconds on.
+
+## Raster FX
+
+`symbols/configs/raster-fx.json` makes one set, `demo`, from [raster-fx](https://github.com/kieranhj/raster-fx), Kieran
+Connell's raster effects framework, under his MIT licence: one region over MyFX, the whole program. The repository's
+`raster-fx.ssd` is what the source builds. The in-memory check runs it on a Model B to its main loop and a few seconds
+into the effect.
+
+## California Games
+
+`symbols/configs/california-games-*.json` make one set each for the programs of [California-Games-for-BBC-Micro](https://github.com/huppy/California-Games-for-BBC-Micro),
+Nathan Huppatz's port, under his MIT licence. The licence covers the port's own source; the repository's README says
+Epyx Games, LLC owns the game's design, graphics, music, sounds, text and data, and that the port uses them with its
+permission. The sets hold names for the port's code only, and each `notice` says so.
+
+The Makefile assembles each program on its own with its own flags, so there is a config per program, each with
+`source.defines` (`-D MUSIC=1`, and so on) as its command line has them. `front` is the front end (`MUSIC=1`,
+`DOUBLE_SIDED=0`, as the single-sided disc is built), `main` Half Pipe (`HAND_PLANT_ASSIST=0`, `MUSIC=1`), `footbag`,
+`surfing`, `surfing-judges` and `trophy` the rest of the first disc, and `flydisk`, `bmx` and `skating` (`MODE2=0`,
+`SKY_COLOUR=4`) the second. The repository's `CALGAMES.ssd` and `CALGAMES2.ssd` are what the source builds.
+
+- Surfing's `once` region is its start-up code, which the top band's file loads over, so it matches only during the
+  load and the check does not expect it.
+- Roller Skating's file holds code its loader copies to run, so its regions are `copyblock` regions at their run
+  addresses. The loader and the rest of the file, in screen memory or without an anchor, have none.
+- Each region is cut where the program's file would reach into screen memory (BMX stops at `program_end`).
+- The data files (poses, pictures, tunes) have no regions, apart from Half Pipe's, Foot Bag's and Surfing's small code
+  and data files.
+
+The in-memory checks boot the disc, press a key at the title, choose Practice from the menu and the event, and play with
+random keys. Surfing's judges are reached by playing a one-event competition out, and the trophy program by running it
+from the BASIC prompt, since the game only shows it to a winner.
+
+## Voltmace Delta 14B
+
+`symbols/configs/voltmace-keypad.json` and `voltmace-joystik.json` make one set each, `keypad` and `joystik`, from
+[voltmace-delta14b-driver](https://github.com/acornaeology/voltmace-delta14b-driver), acornaeology's disassembly of
+the driver software for Voltmace's Delta 14B handset interface, under its MIT licence. The original software is
+(c) 1983 Custom Video Productions; the sets hold names from the annotated disassembly only. The repository's
+`voltmace-delta-14b-driver.ssd` is the disc the checks boot, with `*RUN KEYPAD` or `*RUN JOYSTIK` typed at the
+prompt.
+
+The disassemblies end with a `save` that names no file, so a region names the importer's default output,
+`jsbeeb-symbols.out`, as its `file`. KEYPAD's loader runs in place at `&3900` and moves the image down: its `driver`
+region is a `copyblock` region, the first page of the file assembled to run at `&0A00`. JOYSTIK has the loader only:
+its two driver variants are stored encoded and BASIC patches the one it picks, so they have no region. Both loaders
+are `overwritten` regions, since the programs wipe them (KEYPAD's soft key 10 zeroes `&C00` to `&3A80`, JOYSTIK's finish
+wipes `&1902` to `&5000`). The in-memory checks stop at
+each loader's entry, and KEYPAD's goes on to its editor with the driver in place.
+
+## Bogomandel
+
+`symbols/configs/bogomandel.json` makes one set, `program`, from [bogomandel](https://github.com/davidgiven/bogomandel),
+David Given's Mandelbrot and Julia explorer for the Master 128, under its two-clause BSD licence (COPYING and the
+README). The README credits Andrew Jenner (reenigne) with the Mandelbrot kernel and Ben Harris with extending it.
+`mandel.ssd` is the disc the check boots; it differs from a fresh build only in catalogue bytes.
+
+Two regions: `main`, the `mandel` file, and `setscrn`, the screen setup program, an `overwritten` region since `mandel`
+loads over it at `&2000`. The in-memory check stops in the setup program, in the instructions screen, at `mandel`'s
+entry and while it renders.
+
+## Shadow RAM demo
+
+`symbols/configs/bbc-shadow-ram.json` makes one set, `demo`, from [bbc-shadow-ram](https://github.com/simondotm/bbc-shadow-ram),
+Simon Morris's Master 128 double-buffering prototype, under his MIT licence: one region over `Main`, the whole program,
+which runs at `&0E00` and so isn't touched by the shadow paging it demonstrates. The repository's `shadow.ssd` is what
+`shadow.asm` builds. The in-memory check runs `*RUN Main` on a Master and presses a few keys.
+
+## b-tracker
+
+`symbols/configs/btracker.json` makes one set, `program`, from [btracker](https://github.com/davidgiven/btracker),
+David Given's chiptune tracker for the BBC Micro (SN76489), under its two-clause BSD licence (COPYING). One region over
+`btrack`, the program. The source's macros are named like mnemonics (`macro incw`), so the config sets
+`allowMnemonicMacros`, as the Makefile's `-w` does. The four names in `player_routine`'s inner scope (`loop`, `next`,
+`drum`, `exit`) are `leaveOut`: the importer reads them from the source as `player_routine.{}.loop` (a bare `{` inside
+the routine), but beebasm's dump names them `player_routine.loop`, so it finds no place for them. `btracker.ssd` is the disc the check boots, to the editor and through its three screens.
+
 ## Karateka
 
 `symbols/configs/karateka.json` makes one set, `demo`, from [beeb-karateka](https://github.com/simondotm/beeb-karateka),
@@ -799,7 +915,12 @@ their names are wrong at those bytes. `Coder`, the loaders, `Editor` and `Defaul
 `Dunjunz4` is the disc's `core` with other level loading code, and its `DUNK` the images; its `Dunjunz3` and `Dunjunz5`
 are the Model B game's `heroes` and `upper` byte for byte. The check boots Stairway to Hell's tape to the hero menu,
 which takes over twelve minutes of emulated time and a few minutes to run. Ole's crack of the cassette and the
-sideways RAM hack have no sets yet.
+sideways RAM hack have no sets of their own, and need none: their game is the cassette's code at the same addresses
+once it is running (the crack's `DUNJ4` stores it `&2000` higher and copies it down; the two differ from each other in
+287 of 15744 bytes, in the level loading and a few leftovers). Run on the hack's disc, in jsbeeb with the check's
+machinery, the disc's `upper` and `heroes` and the cassette's `core` and `images` all match at the hero menu and in the
+first level, so every name is already there; a set of the hack's own over `load_level`, the one routine that differs
+in substance, only overlaps the cassette's `core` and names the same address the same way.
 
 ## The second processor OS
 
