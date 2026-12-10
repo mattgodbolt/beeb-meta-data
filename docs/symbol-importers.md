@@ -934,6 +934,18 @@ host's MOS sets also name (`&F4`, `&FC`) are left out, since a name a system set
 only shows the sets matching nowhere on a host; `tests/symbols/test-shipped-rom-sets.js` checks each set against its
 ROM. 1.10 on the Master Turbo and 1.20 on the 6502 are not in jsbeeb, so they have no set.
 
+## The Electron OS
+
+`symbols/configs/electron-os.json` makes the Electron's `1.00` and Slogger's `3.00` (the OS ROM of its Master RAM
+Board) from [Tom Seddon's disassembly](https://github.com/tom-seddon/electron_os_disassembly), a work in progress
+whose labels are mostly addresses, so each set has about 150 names in `&C000-&FC00` and 26 in the top page. jsbeeb has
+no Electron and no Electron ROM, so the config names them by URL and key: 1.00 is mdfs.net's `ELK100`, which is Tom's
+`orig/elk100.rom` except in the I/O page `&FC00-&FEFF`, where it has almost only `&FF` and Tom's has code and text, so
+the regions stop there, and 3.00 is Tom's own `orig/os300.rom` at the pinned commit. Tom's other two ROMs (unreleased,
+from Slogger's old stock) have no sets. `leaveOut` drops the placeholders, including the `_300` ones. The importer
+checks each set against every ROM jsbeeb has and the other version, and the in-memory check, on a B and a Master, only
+shows the sets matching nowhere.
+
 ## level7's disassemblies
 
 [level7](https://www.level7.org.uk/miscellany/) has disassemblies of many games as plain text, by an author who doesn't

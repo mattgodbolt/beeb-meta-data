@@ -1599,6 +1599,58 @@
       }
     },
     {
+      "url": "sets/electron-os-1.00.json",
+      "licence": "CC-BY-NC-4.0",
+      "regions": {
+        "main": {
+          "start": "0xc000",
+          "end": "0xfc00",
+          "minAnchors": 4,
+          "anchors": [
+            { "at": "0xc433", "bytes": "ae6a02d05424d0" },
+            { "at": "0xcf28", "bytes": "6098e92130fa" },
+            { "at": "0xde05", "bytes": "c8b1f2c93ab00a" },
+            { "at": "0xed34", "bytes": "58788a60a4fa" }
+          ]
+        },
+        "top-page": {
+          "start": "0xff00",
+          "end": "0x10000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0xffa3", "bytes": "989d00fd60bc00fd" },
+            { "at": "0xffb3", "bytes": "8ab01e3645d8" }
+          ]
+        }
+      }
+    },
+    {
+      "url": "sets/electron-os-3.00.json",
+      "licence": "CC-BY-NC-4.0",
+      "regions": {
+        "main": {
+          "start": "0xc000",
+          "end": "0xfc00",
+          "minAnchors": 4,
+          "anchors": [
+            { "at": "0xc43d", "bytes": "ae6a02d05424d0" },
+            { "at": "0xcf34", "bytes": "6098e92130fa" },
+            { "at": "0xde09", "bytes": "ae4102184808" },
+            { "at": "0xed56", "bytes": "58788a60a000" }
+          ]
+        },
+        "top-page": {
+          "start": "0xff00",
+          "end": "0x10000",
+          "minAnchors": 2,
+          "anchors": [
+            { "at": "0xffa3", "bytes": "989d00fd60bc00fd" },
+            { "at": "0xffb3", "bytes": "8ab01e365bd8" }
+          ]
+        }
+      }
+    },
+    {
       "url": "sets/elixir-game.json",
       "licence": "LicenseRef-level7-educational",
       "regions": {

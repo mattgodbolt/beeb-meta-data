@@ -4,5 +4,7 @@
   "sets/bbc-b-mos-1.20-de.json",
   "sets/bbc-b-mos-0.10.json",
   "sets/bbc-bplus-mos-2.00.json",
-  "sets/bbc-master-mos-3.20.json"
+  "sets/bbc-master-mos-3.20.json",
+  "sets/electron-os-1.00.json",
+  "sets/electron-os-3.00.json"
 ]
