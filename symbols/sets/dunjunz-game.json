@@ -713,8 +713,7 @@
     "hero_key_fire": "0x0d80",
     "level_command_digits": "0x5171",
     "boot_osfile_block": "0x6b00",
-    "system_via_t1c_l": "0xfe44",
-    "reset_vector": "0xfffc"
+    "system_via_t1c_l": "0xfe44"
   },
   "places": {
     "absent_frame_due": "versions/dunjunz-disc/output/dunjunz-disc.asm#L9083",
@@ -1132,7 +1131,6 @@
     "reset_hero": "versions/dunjunz-disc/output/dunjunz-disc.asm#L1080",
     "reset_machine": "versions/dunjunz-disc/output/dunjunz-disc.asm#L2112",
     "reset_monsters": "versions/dunjunz-disc/output/dunjunz-disc.asm#L2340",
-    "reset_vector": "versions/dunjunz-disc/output/dunjunz-disc.asm#L269",
     "reset_workspace": "versions/dunjunz-disc/output/dunjunz-disc.asm#L2166",
     "restart_by_reset": "versions/dunjunz-disc/output/dunjunz-disc.asm#L2084",
     "restart_intercept": "versions/dunjunz-disc/output/dunjunz-disc.asm#L2124",

@@ -7,7 +7,7 @@
   "home": "https://github.com/tom-seddon/acorn_mos_disassembly",
   "source": {
     "repository": "https://github.com/tom-seddon/acorn_mos_disassembly",
-    "commit": "f740ee934841406803a8ab53330cec96ed4fb198"
+    "commit": "db33af08d2e1443cd84d4c29f7c27c553fcc2ba2"
   },
   "system": true,
   "tassOptions": ["--m65c02", "--nostart", "--case-sensitive", "-Wall"],
@@ -35,7 +35,7 @@
       "section": "mos",
       "base": "&C000",
       "rom": "master/mos3.20",
-      "home": "https://github.com/tom-seddon/acorn_mos_disassembly/blob/f740ee934841406803a8ab53330cec96ed4fb198/mos320.s65",
+      "home": "https://github.com/tom-seddon/acorn_mos_disassembly/blob/db33af08d2e1443cd84d4c29f7c27c553fcc2ba2/mos320.s65",
       "regions": [
         { "name": "main", "from": "&C000", "to": "&FC00" },
         { "name": "top-page", "from": "&FF00", "to": "&10000" }

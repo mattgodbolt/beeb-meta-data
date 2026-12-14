@@ -168,13 +168,13 @@ The programs, ROMs and operating systems whose code jsbeeb's debugger can name f
   - Acorn ANFS 4.26, names from [acornaeology.uk](https://acornaeology.uk/acorn-nfs/4.26.html)
 - **Acornsoft LISP 4.06**, names from [TobyLobster/lisp](https://github.com/TobyLobster/lisp) (MIT)
 - **BBC BASIC II**, names from [acornaeology.uk](https://acornaeology.uk/bbc-basic/2.html) (MIT)
-- **VDFS**, names from [mattgodbolt/jsbeeb](https://github.com/mattgodbolt/jsbeeb/tree/51419685713d4ba9fca353bebb633c456f34a482) (CC0-1.0)
+- **VDFS**, names from [mattgodbolt/jsbeeb](https://github.com/mattgodbolt/jsbeeb/tree/24b89d5f0ab212cb582fe6a26cf47b011a68c2a1) (CC0-1.0)
 - **XMOS**, names from [mattgodbolt/xmos](https://github.com/mattgodbolt/xmos) (MIT)
 - **XMOS (1992)**, names from [mattgodbolt/xmos](https://github.com/mattgodbolt/xmos) (MIT)
 
 ## Operating systems
 
-- **BBC Master MOS**, names from [tom-seddon/acorn\_mos\_disassembly](https://github.com/tom-seddon/acorn_mos_disassembly/blob/f740ee934841406803a8ab53330cec96ed4fb198/mos320.s65) (CC-BY-NC-4.0)
+- **BBC Master MOS**, names from [tom-seddon/acorn\_mos\_disassembly](https://github.com/tom-seddon/acorn_mos_disassembly/blob/db33af08d2e1443cd84d4c29f7c27c553fcc2ba2/mos320.s65) (CC-BY-NC-4.0)
 - **BBC Micro B+ MOS 2.00**, names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos200.html) (CC-BY-NC-4.0)
 - **BBC Micro MOS** (CC-BY-NC-4.0)
   - BBC Micro MOS 1.20, names from [tobylobster.github.io](https://tobylobster.github.io/mos/mos/index.html)
