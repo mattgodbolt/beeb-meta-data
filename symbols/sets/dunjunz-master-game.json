@@ -345,8 +345,7 @@
     "level_object_free_map": "0x6cb0",
     "level_wall_sprite": "0x6d80",
     "row_offsets_lo": "0xc676",
-    "system_via_t1c_l": "0xfe44",
-    "reset_vector": "0xfffc"
+    "system_via_t1c_l": "0xfe44"
   },
   "places": {
     "bit_masks": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L299",
@@ -517,7 +516,6 @@
     "reset_each_monster": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L2911",
     "reset_hero": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L1630",
     "reset_monsters": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L2908",
-    "reset_vector": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L357",
     "reset_workspace": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L2746",
     "restore_message_spaces": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L1590",
     "restore_page_0d_byte": "versions/dunjunz-disc_master/output/dunjunz-disc_master.asm#L2662",

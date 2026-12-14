@@ -356,8 +356,7 @@
     "level_object_free_map": "0x6cb0",
     "level_wall_sprite": "0x6d80",
     "level_osfile_block": "0x6e60",
-    "system_via_t1c_l": "0xfe44",
-    "reset_vector": "0xfffc"
+    "system_via_t1c_l": "0xfe44"
   },
   "places": {
     "add_thousand_points": "versions/dunjunz-tape/output/dunjunz-tape.asm#L281",
@@ -576,7 +575,6 @@
     "reset_each_monster": "versions/dunjunz-tape/output/dunjunz-tape.asm#L2919",
     "reset_hero": "versions/dunjunz-tape/output/dunjunz-tape.asm#L1684",
     "reset_monsters": "versions/dunjunz-tape/output/dunjunz-tape.asm#L2916",
-    "reset_vector": "versions/dunjunz-tape/output/dunjunz-tape.asm#L252",
     "reset_workspace": "versions/dunjunz-tape/output/dunjunz-tape.asm#L2742",
     "restore_message_spaces": "versions/dunjunz-tape/output/dunjunz-tape.asm#L1644",
     "returning_hero_queue": "versions/dunjunz-tape/output/dunjunz-tape.asm#L1180",
